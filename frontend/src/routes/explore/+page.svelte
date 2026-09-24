@@ -41,6 +41,14 @@
 	const allShown = $derived(filter === 'All' || shown >= portfolios.length);
 	const visible = $derived(filter === 'All' ? portfolios : portfolios.slice(0, shown));
 
+	const placeholderHues = [252, 210, 172, 28, 322, 96];
+	function placeholderHue(id: string | number) {
+		const key = String(id);
+		let hash = 0;
+		for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) | 0;
+		return placeholderHues[Math.abs(hash) % placeholderHues.length];
+	}
+
 	$effect(() => {
 		auth.requireAuth();
 	});
@@ -198,16 +206,11 @@
 									title={`${ep.title} mini preview`}
 								></iframe>
 							{:else}
-								<div class="explore-card-placeholder">
+								<div
+									class="explore-card-placeholder"
+									style="--ph-hue:{placeholderHue(ep.id)};"
+								>
 									<div class="explore-card-placeholder-initials">{ep.user.initials}</div>
-									<div class="explore-card-placeholder-name">{ep.title}</div>
-									{#if ep.tags.length > 0}
-										<div class="explore-card-placeholder-tags">
-											{#each ep.tags.slice(0, 3) as tag}
-												<span class="explore-tag explore-tag--light">{tag}</span>
-											{/each}
-										</div>
-									{/if}
 								</div>
 							{/if}
 							{#if ep.likeCount > 200}
@@ -335,7 +338,9 @@
 		align-items: start;
 	}
 	.explore-card {
+		background: white;
 		border-radius: 14px !important;
+		overflow: hidden;
 		border: 1px solid color-mix(in oklch, var(--df-line) 88%, white);
 		box-shadow: 0 1px 2px rgb(22 29 42 / 3%), 0 8px 24px rgb(22 29 42 / 4%) !important;
 		transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
@@ -479,6 +484,58 @@
 		display: flex;
 		align-items: center;
 		gap: 6px;
+	}
+
+	.explore-card-featured-badge {
+		position: absolute;
+		top: 14px;
+		right: 14px;
+		background: rgba(255,255,255,0.92);
+		color: var(--df-ink);
+		font-size: 11.5px;
+		font-weight: 600;
+		padding: 6px 13px;
+		border-radius: 999px;
+	}
+	.explore-card-placeholder {
+		--ph-hue: 252;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 188px;
+		background: linear-gradient(
+			135deg,
+			oklch(0.94 0.045 var(--ph-hue)) 0%,
+			oklch(0.98 0.015 var(--ph-hue)) 100%
+		);
+	}
+	.explore-card-placeholder-initials {
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		background: oklch(0.5 0.09 var(--ph-hue));
+		color: white;
+		font-size: 19px;
+		font-weight: 700;
+		display: grid;
+		place-items: center;
+		letter-spacing: -0.02em;
+	}
+	.explore-card-tags {
+		display: flex;
+		gap: 6px;
+		flex-wrap: wrap;
+		margin-top: 14px;
+	}
+	.explore-tag {
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		padding: 4px 10px;
+		border-radius: 999px;
+		background: color-mix(in oklch, var(--df-accent) 10%, white);
+		color: var(--df-accent);
+		border: 1px solid color-mix(in oklch, var(--df-accent) 20%, transparent);
 	}
 	.preview-backdrop {
 		position: fixed;

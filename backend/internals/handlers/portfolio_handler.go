@@ -34,7 +34,7 @@ func (h *Handler) ListPortfolios(c *gin.Context) {
 
 	query := h.DB.Preload("User").Preload("Versions", func(tx *gorm.DB) *gorm.DB {
 		return tx.Order("number DESC").Limit(1)
-	})
+	}).Where("portfolios.demo = ?", false)
 
 	if strings.EqualFold(c.Query("mine"), "true") {
 		if viewerID == 0 {

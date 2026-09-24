@@ -9,8 +9,8 @@ import (
 )
 
 // Connect opens the Neon/Postgres database at the given DSN, runs
-// migrations, and seeds demo data on a fresh database so the app never
-// feels empty.
+// auto-migrations, and purges any legacy demo-seed rows so only real
+// user content is served.
 func Connect(dsn string) (*gorm.DB, error) {
 	gormDB, err := gorm.Open(postgres.Open(dsn), &gorm.Config{
 		Logger: logger.Default.LogMode(logger.Silent),
@@ -31,22 +31,40 @@ func Connect(dsn string) (*gorm.DB, error) {
 		return nil, err
 	}
 
-	var userCount int64
-	gormDB.Model(&User{}).Count(&userCount)
-	if userCount == 0 {
-		log.Println("[db] empty database detected — seeding demo data")
-		if err := Seed(gormDB); err != nil {
-			log.Printf("[db] seed failed: %v", err)
-		}
-	}
-
-	markDemoPortfolios(gormDB)
+	purgeDemoData(gormDB)
 
 	return gormDB, nil
 }
 
-// markDemoPortfolios flags portfolios created by the demo seed as sample data,
-// so databases seeded before the Demo column existed are labelled too.
-func markDemoPortfolios(gdb *gorm.DB) {
-	gdb.Model(&Portfolio{}).Where("demo = ? AND title IN ?", false, demoPortfolioTitles).Update("demo", true)
+// purgeDemoData permanently removes all rows that were created by the
+// old seed function (flagged demo=true) so the app only shows content
+// submitted by real users.  It cascades through versions, likes,
+// comments, roasts and notifications before deleting portfolios and the
+// demo user accounts themselves.
+func purgeDemoData(gdb *gorm.DB) {
+	// Collect demo portfolio IDs first.
+	var portfolioIDs []uint
+	gdb.Model(&Portfolio{}).Where("demo = ?", true).Pluck("id", &portfolioIDs)
+
+	if len(portfolioIDs) > 0 {
+		log.Printf("[db] purging %d demo portfolios and their related rows", len(portfolioIDs))
+		gdb.Where("portfolio_id IN ?", portfolioIDs).Delete(&Notification{})
+		gdb.Where("portfolio_id IN ?", portfolioIDs).Delete(&Roast{})
+		gdb.Where("portfolio_id IN ?", portfolioIDs).Delete(&Comment{})
+		gdb.Where("portfolio_id IN ?", portfolioIDs).Delete(&Like{})
+		gdb.Where("portfolio_id IN ?", portfolioIDs).Delete(&Version{})
+		gdb.Where("id IN ?", portfolioIDs).Delete(&Portfolio{})
+	}
+
+	// Remove demo user accounts (those whose email ends in @devfolio.dev).
+	// Any user that only had demo portfolios is now orphaned — clean them up.
+	var demoUserIDs []uint
+	gdb.Model(&User{}).Where("email LIKE ?", "%@devfolio.dev").Pluck("id", &demoUserIDs)
+	if len(demoUserIDs) > 0 {
+		log.Printf("[db] purging %d demo user accounts", len(demoUserIDs))
+		// Clean up any notifications referencing these actors.
+		gdb.Where("actor_id IN ?", demoUserIDs).Delete(&Notification{})
+		gdb.Where("user_id IN ?", demoUserIDs).Delete(&Notification{})
+		gdb.Where("id IN ?", demoUserIDs).Delete(&User{})
+	}
 }
