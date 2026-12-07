@@ -3,20 +3,41 @@
 @plugin '@tailwindcss/typography';
 
 :root {
-	--font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+	color-scheme: dark;
+	--font-sans:
+		Poppins, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
 		sans-serif;
 	--font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
-	--df-ink: oklch(0.2217 0.0126 264.2756);
-	--df-ink-soft: oklch(0.9367 0.0058 264.5315);
-	--df-muted: oklch(0.4905 0.0298 270.7441);
-	--df-line: oklch(0.8525 0.0141 258.3489);
-	--df-bg: oklch(0.9545 0.0046 258.3249);
-	--df-accent: oklch(0.4833 0.0873 255.055);
-	--df-accent-deep: oklch(0.3448 0.0685 255.0266);
-	--df-accent-soft: oklch(0.9088 0.0196 252.8865);
-	--df-warm: oklch(0.6031 0.1107 41.8526);
-	--df-red: oklch(0.5237 0.1707 27.0455);
-	--df-green: oklch(0.5406 0.0773 152.7118);
+	/* Dark "glow" system shared with the landing page. --df-ink is text, never a fill:
+	   dark fills use --df-primary (controls) or --df-panel (large blocks). */
+	--df-ink: #eef2f6;
+	--df-ink-soft: #131a24;
+	--df-muted: #98a1ad;
+	--df-line: #1e2632;
+	--df-bg: #05070c;
+	--df-surface: #0a0f17;
+	--df-panel: linear-gradient(180deg, #0c1624 0%, #08111d 100%);
+	/* the landing's glow button: a bank of cyan light pooled at the foot, clipped by the radius */
+	--df-primary: linear-gradient(
+		to top,
+		#9ad9ec 1px,
+		#79e0f1 3px,
+		#3ec8e4 5px,
+		#0596b3 7px,
+		#047796 9px,
+		#025066 12px,
+		#073746 16px,
+		#0d212e 20px,
+		#0a121e 30px,
+		#0a111d 34px,
+		#0a111d 100%
+	);
+	--df-accent: #1fb3d1;
+	--df-accent-deep: #8fe6f6;
+	--df-accent-soft: #0d2a33;
+	--df-warm: oklch(0.6631 0.1307 41.8526);
+	--df-red: oklch(0.6437 0.1907 25.0455);
+	--df-green: oklch(0.6806 0.1173 152.7118);
 	--df-shadow-1: 0 0 0 1px var(--df-line);
 	--df-shadow-pill: 0 0 0 1px var(--df-line);
 	--df-shadow-rail: 0 0 0 1px var(--df-line);
@@ -27,11 +48,42 @@ html,
 body {
 	margin: 0;
 	padding: 0;
-	background: var(--df-bg);
+	background:
+		linear-gradient(
+				180deg,
+				rgba(25, 127, 255, 0) 38%,
+				rgba(25, 127, 255, 0.042) 54%,
+				rgba(25, 127, 255, 0.052) 68%,
+				rgba(25, 127, 255, 0.03) 100%
+			)
+			fixed,
+		var(--df-bg);
 	color: var(--df-ink);
-	font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
-		sans-serif;
+	font-family: var(--font-sans);
 	-webkit-font-smoothing: antialiased;
+}
+
+/* Every element painted with the primary fill gets the glow button's hairline edges. */
+[style*='var(--df-primary)'] {
+	box-shadow:
+		inset 0 3px 3px -2px rgba(180, 228, 255, 0.1),
+		inset 1px 0 0 rgba(255, 255, 255, 0.09),
+		inset -1px 0 0 rgba(255, 255, 255, 0.09),
+		0 1px 0 rgba(152, 218, 234, 0.38),
+		0 0 8px rgba(60, 190, 235, 0.1);
+}
+
+/* Beat @tailwindcss/forms' white [type=...] defaults: :root lifts specificity above them. */
+:root input:not([type='checkbox'], [type='radio'], [type='range']),
+:root textarea,
+:root select {
+	background-color: var(--df-surface);
+	color: var(--df-ink);
+	border-color: var(--df-line);
+}
+:root input::placeholder,
+:root textarea::placeholder {
+	color: color-mix(in oklab, var(--df-muted) 75%, transparent);
 }
 
 a {
@@ -40,7 +92,7 @@ a {
 }
 
 a:hover {
-	color: var(--df-accent);
+	color: var(--df-accent-deep);
 }
 
 /* Small interaction details shared by every screen. */
@@ -65,7 +117,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-	outline: 3px solid color-mix(in oklch, var(--df-accent) 36%, white);
+	outline: 2px solid rgba(120, 225, 255, 0.7);
 	outline-offset: 3px;
 }
 
@@ -88,7 +140,7 @@ button:disabled {
 }
 
 @media (max-width: 640px) {
-	div[style*="padding-left:76px"] {
+	div[style*='padding-left:76px'] {
 		padding-left: 0 !important;
 	}
 }

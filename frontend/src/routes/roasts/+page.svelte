@@ -128,7 +128,7 @@
 			</div>
 			<a
 				href="/upload"
-				style="display:flex; align-items:center; gap:10px; background:var(--df-ink); color:white; padding:12px 22px; border-radius:999px; font-size:14px; font-weight:600; white-space:nowrap;"
+				style="display:flex; align-items:center; gap:10px; background:var(--df-primary); color:white; padding:12px 22px; border-radius:999px; font-size:14px; font-weight:600; white-space:nowrap;"
 			>
 				Get feedback
 				<ArrowRightIcon size={14} color="currentColor" weight="bold" />
@@ -145,7 +145,7 @@
 		<div class="roasts-layout" style="display:grid; grid-template-columns:minmax(0,1fr) 252px; gap:22px; align-items:start;">
 			<div style="min-width:0;">
 				<div
-					style="background:white; border-radius:8px; padding:18px; margin-bottom:16px; box-shadow:var(--df-shadow-1);"
+					style="background:var(--df-surface); border-radius:8px; padding:18px; margin-bottom:16px; box-shadow:var(--df-shadow-1);"
 				>
 					{#if myPortfolios.length > 0}
 						<div style="display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
@@ -189,7 +189,7 @@
 							aria-label="Send"
 							onclick={postRoast}
 							disabled={posting || myPortfolios.length === 0}
-							style="width:38px; height:38px; border-radius:50%; background:var(--df-ink); color:white; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; flex-shrink:0; opacity:{posting ? 0.6 : 1};"
+							style="width:38px; height:38px; border-radius:50%; background:var(--df-primary); color:white; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; flex-shrink:0; opacity:{posting ? 0.6 : 1};"
 						>
 							<PaperPlaneTiltIcon size={15} color="currentColor" weight="regular" />
 						</button>
@@ -202,18 +202,18 @@
 				{#if loading}
 					<div style="padding:60px 0; text-align:center; color:var(--df-muted);">Loading roasts…</div>
 				{:else if errorMsg}
-					<div style="background:white; border-radius:8px; padding:40px; text-align:center; color:var(--df-red);"
+					<div style="background:var(--df-surface); border-radius:8px; padding:40px; text-align:center; color:var(--df-red);"
 						>{errorMsg}</div
 					>
 				{:else if roasts.length === 0}
-					<div style="background:white; border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-muted);">
+					<div style="background:var(--df-surface); border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-muted);">
 						No roasts yet. Be the first to leave one.
 					</div>
 				{:else}
 					{#each roasts as e}
 						<a
 							href={`/post/${e.portfolio.id}`}
-							style="display:block; color:inherit; background:white; border-radius:8px; padding:18px; margin-bottom:16px; box-shadow:var(--df-shadow-1);"
+							style="display:block; color:inherit; background:var(--df-surface); border-radius:8px; padding:18px; margin-bottom:16px; box-shadow:var(--df-shadow-1);"
 						>
 							<div style="display:flex; gap:12px; align-items:center; margin-bottom:14px;">
 								<Avatar name={e.user.name} size={40} />
@@ -269,7 +269,7 @@
 			</div>
 
 			<div style="display:flex; flex-direction:column; gap:16px;">
-				<div style="background:white; border-radius:8px; padding:18px; box-shadow:var(--df-shadow-1);">
+				<div style="background:var(--df-surface); border-radius:8px; padding:18px; box-shadow:var(--df-shadow-1);">
 					<div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
 						<FlameIcon size={16} color="var(--df-warm)" weight="regular" />
 						<span style="font-size:13.5px; font-weight:600;">Top devs</span>
@@ -288,7 +288,7 @@
 					{/each}
 				</div>
 
-				<div style="background:white; border-radius:8px; padding:18px; box-shadow:var(--df-shadow-1);">
+				<div style="background:var(--df-surface); border-radius:8px; padding:18px; box-shadow:var(--df-shadow-1);">
 					<div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
 						<span style="font-size:13.5px; font-weight:600;">Roast better</span>
 					</div>
@@ -311,7 +311,7 @@
 
 				<a
 					href="/profile"
-					style="background:var(--df-ink); border-radius:8px; padding:20px; color:white;"
+					style="background:var(--df-panel); border-radius:8px; padding:20px; color:white;"
 				>
 					<div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; color:white;">
 						<ChatCircleIcon size={15} color="currentColor" weight="regular" />

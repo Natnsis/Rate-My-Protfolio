@@ -9,7 +9,6 @@
 	import { timeAgo, ratingLabel } from '$lib/format';
 	import type { PortfolioDetail, Comment } from '$lib/types';
 
-	const accent = 'var(--df-accent)';
 	const red = 'oklch(0.5237 0.1707 27.0455)';
 	const green = 'oklch(0.5406 0.0773 152.7118)';
 	const warm = 'oklch(0.6031 0.1107 41.8526)';
@@ -124,11 +123,11 @@
 			{#if loading}
 				<div style="padding:80px 0; text-align:center; color:var(--df-muted);">Loading…</div>
 			{:else if errorMsg || !post || !version}
-				<div style="background:white; border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-red);"
+				<div style="background:var(--df-surface); border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-red);"
 					>{errorMsg || 'Portfolio not found.'}</div
 				>
 			{:else}
-				<div style="background:white; border:1px solid var(--df-line); border-radius:8px; overflow:hidden; box-shadow:var(--df-shadow-1);">
+				<div style="background:var(--df-surface); border:1px solid var(--df-line); border-radius:8px; overflow:hidden; box-shadow:var(--df-shadow-1);">
 					<div style="padding:20px 22px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
 						<div style="display:flex; align-items:center; gap:12px; min-width:0;">
 							<Avatar name={post.user.name} size={44} />
@@ -153,7 +152,7 @@
 									type="button"
 									onclick={() => (versionIndex = i)}
 									class="mono"
-									style="font-family:inherit; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; background:{i === versionIndex ? accent : soft}; color:{i === versionIndex ? 'white' : muted};"
+									style="font-family:inherit; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; background:{i === versionIndex ? 'var(--df-primary)' : soft}; color:{i === versionIndex ? 'white' : muted};"
 									>{ver.label}</button
 								>
 							{/each}
@@ -239,13 +238,13 @@
 								bind:value={commentDraft}
 								onkeydown={(e) => e.key === 'Enter' && addComment()}
 								placeholder="Leave feedback for this version..."
-								style="flex:1; padding:11px 14px; border-radius:10px; border:1px solid var(--df-line); background:white; font-size:13.5px; outline:none; color:inherit;"
+								style="flex:1; padding:11px 14px; border-radius:10px; border:1px solid var(--df-line); background:var(--df-surface); font-size:13.5px; outline:none; color:inherit;"
 							/>
 							<button
 								type="button"
 								onclick={addComment}
 								disabled={posting}
-								style="font-family:inherit; background:var(--df-accent); color:white; padding:10px 18px; border:none; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; white-space:nowrap; opacity:{posting ? 0.6 : 1};"
+								style="font-family:inherit; background:var(--df-primary); color:white; padding:10px 18px; border:none; border-radius:10px; font-weight:600; font-size:13px; cursor:pointer; white-space:nowrap; opacity:{posting ? 0.6 : 1};"
 							>
 								Post
 							</button>
@@ -258,7 +257,7 @@
 								>{c.user.initials}</div
 							>
 							<div
-								style="background:white; border:1px solid var(--df-line); border-radius:12px; padding:11px 14px; flex:1;"
+								style="background:var(--df-surface); border:1px solid var(--df-line); border-radius:12px; padding:11px 14px; flex:1;"
 							>
 								<div style="display:flex; justify-content:space-between; margin-bottom:3px;">
 									<span style="font-size:13px; font-weight:700;">{c.user.name}</span>
@@ -287,14 +286,14 @@
 		overflow: hidden;
 		border: 1px solid var(--df-line);
 		border-radius: 14px;
-		background: white;
+		background: var(--df-surface);
 	}
 	.live-preview iframe {
 		display: block;
 		width: 100%;
 		height: 460px;
 		border: 0;
-		background: white;
+		background: var(--df-surface);
 	}
 	.live-preview-note {
 		display: flex;

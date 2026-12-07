@@ -127,11 +127,11 @@
 		{#if loading && !profile}
 			<div style="padding:80px 0; text-align:center; color:var(--df-muted);">Loading your profile…</div>
 		{:else if errorMsg && !profile}
-			<div style="background:white; border-radius:8px; padding:40px; text-align:center; color:var(--df-red);">{errorMsg}</div>
+			<div style="background:var(--df-surface); border-radius:8px; padding:40px; text-align:center; color:var(--df-red);">{errorMsg}</div>
 		{:else if profile && stats}
 			<div
 				class="profile-card"
-				style="background:white; border-radius:8px; border:1px solid var(--df-line); padding:22px 26px; margin-bottom:22px; display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:32px; align-items:center; "
+				style="background:var(--df-surface); border-radius:8px; border:1px solid var(--df-line); padding:22px 26px; margin-bottom:22px; display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:32px; align-items:center; "
 			>
 				<div style="display:flex; gap:20px; min-width:0;">
 					<Avatar name={profile.name} size={64} style="flex-shrink:0;" />
@@ -206,7 +206,7 @@
 					<button
 						type="button"
 						onclick={() => (tab = t.label)}
-						style="font-family:inherit; display:flex; align-items:center; gap:9px; background:{tab === t.label ? ink : 'white'}; color:{tab === t.label ? 'white' : ink}; border:1px solid {tab === t.label ? ink : line}; font-size:13px; font-weight:500; padding:10px 20px; border-radius:999px; cursor:pointer; white-space:nowrap;"
+						style="font-family:inherit; display:flex; align-items:center; gap:9px; background:{tab === t.label ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{tab === t.label ? 'white' : ink}; border:1px solid {tab === t.label ? ink : line}; font-size:13px; font-weight:500; padding:10px 20px; border-radius:999px; cursor:pointer; white-space:nowrap;"
 					>
 						{t.label}
 					</button>
@@ -214,7 +214,7 @@
 			</div>
 
 			{#if tab === 'Settings'}
-				<div style="max-width:640px; background:white; border-radius:8px; padding:28px 30px; box-shadow:var(--df-shadow-1);">
+				<div style="max-width:640px; background:var(--df-surface); border-radius:8px; padding:28px 30px; box-shadow:var(--df-shadow-1);">
 					<div style="font-size:20px; font-weight:700; margin-bottom:4px;">{activeTab.title}</div>
 					<div style="font-size:13px; color:var(--df-muted); margin-bottom:24px;">{activeTab.sub}</div>
 
@@ -260,7 +260,7 @@
 							type="button"
 							onclick={saveSettings}
 							disabled={saving}
-							style="font-family:inherit; background:var(--df-ink); color:white; border:none; border-radius:999px; padding:12px 24px; font-size:13.5px; font-weight:600; cursor:pointer; opacity:{saving ? 0.6 : 1};"
+							style="font-family:inherit; background:var(--df-primary); color:white; border:none; border-radius:999px; padding:12px 24px; font-size:13.5px; font-weight:600; cursor:pointer; opacity:{saving ? 0.6 : 1};"
 							>{saving ? 'Saving…' : 'Save changes'}</button
 						>
 						{#if saveMessage}<span style="font-size:12.5px; color:var(--df-muted);">{saveMessage}</span>{/if}
@@ -270,7 +270,7 @@
 						<button
 							type="button"
 							onclick={() => auth.logout()}
-							style="font-family:inherit; display:flex; align-items:center; gap:9px; background:white; color:var(--df-red); border:1px solid var(--df-line); border-radius:999px; padding:11px 20px; font-size:13px; font-weight:600; cursor:pointer;"
+							style="font-family:inherit; display:flex; align-items:center; gap:9px; background:var(--df-surface); color:var(--df-red); border:1px solid var(--df-line); border-radius:999px; padding:11px 20px; font-size:13px; font-weight:600; cursor:pointer;"
 						>
 							<SignOutIcon size={15} color="currentColor" weight="regular" />
 							Log out
@@ -280,12 +280,12 @@
 			{:else if tab === 'Feedback'}
 				<div style="max-width:760px; display:flex; flex-direction:column; gap:14px;">
 					{#if myRoasts.length === 0}
-						<div style="background:white; border-radius:8px; padding:48px 24px; text-align:center; color:var(--df-muted); box-shadow:var(--df-shadow-1);">
+						<div style="background:var(--df-surface); border-radius:8px; padding:48px 24px; text-align:center; color:var(--df-muted); box-shadow:var(--df-shadow-1);">
 							No feedback yet. Post a portfolio and share it around.
 						</div>
 					{:else}
 						{#each myRoasts as r}
-							<a href={`/post/${r.portfolio.id}`} style="display:block; color:inherit; background:white; border-radius:8px; padding:18px 20px; box-shadow:var(--df-shadow-1);">
+							<a href={`/post/${r.portfolio.id}`} style="display:block; color:inherit; background:var(--df-surface); border-radius:8px; padding:18px 20px; box-shadow:var(--df-shadow-1);">
 								<div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
 									<Avatar name={r.user.name} size={30} />
 									<span style="font-size:13px; font-weight:600;">{r.user.name}</span>
@@ -310,7 +310,7 @@
 							</div>
 							<div style="display:flex; gap:10px;">
 								<div
-									style="display:flex; align-items:center; gap:10px; background:white; border:1px solid var(--df-line); border-radius:999px; padding:11px 18px;"
+									style="display:flex; align-items:center; gap:10px; background:var(--df-surface); border:1px solid var(--df-line); border-radius:999px; padding:11px 18px;"
 								>
 									<MagnifyingGlassIcon size={15} color="var(--df-muted)" style="flex-shrink:0;" />
 									<input
@@ -322,7 +322,7 @@
 								<button
 									type="button"
 									onclick={() => (sortIndex = (sortIndex + 1) % sorts.length)}
-									style="font-family:inherit; display:flex; align-items:center; gap:10px; background:white; border:1px solid var(--df-line); border-radius:999px; padding:11px 18px; cursor:pointer; white-space:nowrap; color:var(--df-ink);"
+									style="font-family:inherit; display:flex; align-items:center; gap:10px; background:var(--df-surface); border:1px solid var(--df-line); border-radius:999px; padding:11px 18px; cursor:pointer; white-space:nowrap; color:var(--df-ink);"
 								>
 									<FunnelIcon size={15} color="var(--df-muted)" />
 									<span style="font-size:13px; font-weight:500;">{sortLabel}</span>
@@ -332,7 +332,7 @@
 						</div>
 
 						{#if visibleProjects.length === 0}
-							<div style="background:white; border-radius:8px; padding:48px 24px; text-align:center; color:var(--df-muted); box-shadow:var(--df-shadow-1);">
+							<div style="background:var(--df-surface); border-radius:8px; padding:48px 24px; text-align:center; color:var(--df-muted); box-shadow:var(--df-shadow-1);">
 								{myProjects.length === 0 ? "You haven't posted a portfolio yet." : 'Nothing matches that search.'}
 								{#if myProjects.length === 0}
 									<div style="margin-top:10px;"><a href="/upload" style="color:var(--df-accent); font-weight:600;">Post your first one →</a></div>
@@ -341,7 +341,7 @@
 						{:else}
 							<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px;">
 								{#each visibleProjects as mp}
-									<div style="background:white; border-radius:8px; overflow:hidden; box-shadow:var(--df-shadow-1);">
+									<div style="background:var(--df-surface); border-radius:8px; overflow:hidden; box-shadow:var(--df-shadow-1);">
 										<a href={`/post/${mp.id}`} style="position:relative; display:block; color:var(--df-ink);">
 											<Screenshot
 												src={mp.latestVersion.screenshotUrl}
@@ -350,7 +350,7 @@
 												style="width:100%; height:150px; display:block;"
 											/>
 											<div
-												style="position:absolute; top:12px; right:12px; background:rgba(255,255,255,0.94); font-family:var(--font-mono); font-size:11px; font-weight:500; padding:5px 11px; border-radius:999px;"
+												style="position:absolute; top:12px; right:12px; background:rgba(8,12,20,0.82); font-family:var(--font-mono); font-size:11px; font-weight:500; padding:5px 11px; border-radius:999px;"
 												>{mp.latestVersion.label}</div
 											>
 										</a>
@@ -378,7 +378,7 @@
 					</div>
 
 					<div style="display:flex; flex-direction:column; gap:16px;">
-						<div style="background:white; border-radius:8px; padding:16px; box-shadow:var(--df-shadow-1);">
+						<div style="background:var(--df-surface); border-radius:8px; padding:16px; box-shadow:var(--df-shadow-1);">
 							<div style="display:flex; align-items:center; gap:8px; padding:4px 8px 14px 8px;">
 								<SquaresFourIcon size={15} color="currentColor" weight="regular" />
 								<span style="font-size:13.5px; font-weight:600;">Quick links</span>
@@ -390,11 +390,11 @@
 						</div>
 
 						<div
-							style="background:white; border-radius:8px; padding:24px 20px; text-align:center; box-shadow:var(--df-shadow-1);"
+							style="background:var(--df-surface); border-radius:8px; padding:24px 20px; text-align:center; box-shadow:var(--df-shadow-1);"
 						>
 							<div style="display:flex; justify-content:center; align-items:center; margin-bottom:18px;">
 								<div style="width:46px; height:60px; border-radius:10px; background:var(--df-ink-soft); transform:rotate(-8deg); margin-right:-12px;"></div>
-								<div style="width:52px; height:68px; border-radius:10px; background:var(--df-ink); position:relative; z-index:1;"></div>
+								<div style="width:52px; height:68px; border-radius:10px; background:var(--df-panel); position:relative; z-index:1;"></div>
 								<div style="width:46px; height:60px; border-radius:10px; background:var(--df-ink-soft); transform:rotate(8deg); margin-left:-12px;"></div>
 							</div>
 							<div style="font-size:14px; font-weight:600; margin-bottom:6px;">Ship the next version</div>
@@ -403,7 +403,7 @@
 							>
 							<a
 								href="/upload"
-								style="display:inline-flex; align-items:center; gap:9px; background:var(--df-ink); color:white; padding:11px 20px; border-radius:999px; font-size:13px; font-weight:600;"
+								style="display:inline-flex; align-items:center; gap:9px; background:var(--df-primary); color:white; padding:11px 20px; border-radius:999px; font-size:13px; font-weight:600;"
 							>
 								New version
 								<ArrowRightIcon size={13} color="currentColor" weight="bold" />

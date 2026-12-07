@@ -80,7 +80,7 @@
 					<button
 						type="button"
 						onclick={() => (tab = label)}
-						style="font-family:inherit; background:{tab === label ? ink : 'white'}; color:{tab === label ? 'white' : ink}; border:1px solid {tab === label ? ink : line}; font-size:13px; font-weight:500; padding:10px 20px; border-radius:999px; cursor:pointer; white-space:nowrap;"
+						style="font-family:inherit; background:{tab === label ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{tab === label ? 'white' : ink}; border:1px solid {tab === label ? ink : line}; font-size:13px; font-weight:500; padding:10px 20px; border-radius:999px; cursor:pointer; white-space:nowrap;"
 						>{label}</button
 					>
 				{/each}
@@ -90,18 +90,18 @@
 		{#if loading}
 			<div style="padding:80px 0; text-align:center; color:var(--df-muted);">Loading your feed…</div>
 		{:else if errorMsg}
-			<div style="background:white; border-radius:8px; padding:40px; text-align:center; color:var(--df-red);"
+			<div style="background:var(--df-surface); border-radius:8px; padding:40px; text-align:center; color:var(--df-red);"
 				>{errorMsg}</div
 			>
 		{:else if !hero}
-			<div style="background:white; border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-muted);">
+			<div style="background:var(--df-surface); border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-muted);">
 				Nobody's posted yet. <a href="/upload" style="color:var(--df-accent); font-weight:600;">Be the first.</a>
 			</div>
 		{:else}
 			<div class="feed-grid" style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px; margin-bottom:18px;">
 				<a
 					href={`/post/${hero.id}`}
-					style="grid-column:span 2; grid-row:span 2; background:white; border-radius:8px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--df-shadow-1);"
+					style="grid-column:span 2; grid-row:span 2; background:var(--df-surface); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--df-shadow-1);"
 				>
 					<div style="position:relative;">
 						<Screenshot
@@ -111,12 +111,12 @@
 							style="width:100%; height:240px; display:block;"
 						/>
 						<div
-							style="position:absolute; top:16px; left:16px; background:var(--df-ink); color:white; font-family:var(--font-mono); font-size:11px; font-weight:500; letter-spacing:0.06em; padding:7px 14px; border-radius:999px;"
+							style="position:absolute; top:16px; left:16px; background:var(--df-primary); color:white; font-family:var(--font-mono); font-size:11px; font-weight:500; letter-spacing:0.06em; padding:7px 14px; border-radius:999px;"
 							>TODAY'S TOP VERSION</div
 						>
 						{#if hero.demo}
 							<div
-								style="position:absolute; top:16px; right:16px; background:rgba(255,255,255,0.94); border:1px solid var(--df-line); color:var(--df-muted); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; padding:6px 12px; border-radius:999px;"
+								style="position:absolute; top:16px; right:16px; background:rgba(8,12,20,0.82); border:1px solid var(--df-line); color:var(--df-muted); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; padding:6px 12px; border-radius:999px;"
 								>sample data</div
 							>
 						{/if}
@@ -164,7 +164,7 @@
 									>CODE</div
 								>
 							</div>
-							<div style="flex:1; background:var(--df-ink); color:white; border-radius:10px; padding:11px 0; text-align:center;">
+							<div style="flex:1; background:var(--df-primary); color:white; border-radius:10px; padding:11px 0; text-align:center;">
 								<div style="font-size:17px; font-weight:700;">{hero.likeCount}</div>
 								<div
 									style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.06em; opacity:0.7; margin-top:2px;"
@@ -176,7 +176,7 @@
 				</a>
 
 				<div
-					style="grid-column:span 1; background:var(--df-ink); color:white; border-radius:8px; padding:22px; display:flex; flex-direction:column; justify-content:space-between;"
+					style="grid-column:span 1; background:var(--df-panel); color:white; border-radius:8px; padding:22px; display:flex; flex-direction:column; justify-content:space-between;"
 				>
 					<div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; opacity:0.6;"
 						>SHIPPED TODAY</div
@@ -191,7 +191,7 @@
 
 				<a
 					href="/leaderboard"
-					style="grid-column:span 1; background:white; border-radius:8px; padding:20px; display:flex; flex-direction:column; box-shadow:var(--df-shadow-1);"
+					style="grid-column:span 1; background:var(--df-surface); border-radius:8px; padding:20px; display:flex; flex-direction:column; box-shadow:var(--df-shadow-1);"
 				>
 					<div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
 						<TrophyIcon size={15} color="currentColor" weight="regular" />
@@ -224,7 +224,7 @@
 
 				<a
 					href="/roasts"
-					style="grid-column:span 2; align-self:start; background:white; border-radius:8px; padding:22px 24px; display:flex; flex-direction:column; box-shadow:var(--df-shadow-1);"
+					style="grid-column:span 2; align-self:start; background:var(--df-surface); border-radius:8px; padding:22px 24px; display:flex; flex-direction:column; box-shadow:var(--df-shadow-1);"
 				>
 					<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
 						<span
@@ -256,7 +256,7 @@
 				{#each posts as post}
 					<a
 						href={`/post/${post.id}`}
-						style="grid-column:span 1; background:white; border-radius:8px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--df-shadow-1);"
+						style="grid-column:span 1; background:var(--df-surface); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--df-shadow-1);"
 					>
 						<div style="position:relative;">
 							<Screenshot
@@ -266,12 +266,12 @@
 								style="width:100%; height:170px; display:block;"
 							/>
 							<div
-								style="position:absolute; top:12px; right:12px; background:rgba(255,255,255,0.94); font-family:var(--font-mono); font-size:11px; font-weight:500; padding:5px 11px; border-radius:999px;"
+								style="position:absolute; top:12px; right:12px; background:rgba(8,12,20,0.82); font-family:var(--font-mono); font-size:11px; font-weight:500; padding:5px 11px; border-radius:999px;"
 								>{post.latestVersion.label}</div
 							>
 							{#if post.demo}
 								<div
-									style="position:absolute; top:12px; left:12px; background:rgba(255,255,255,0.94); border:1px solid var(--df-line); color:var(--df-muted); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; padding:5px 11px; border-radius:999px;"
+									style="position:absolute; top:12px; left:12px; background:rgba(8,12,20,0.82); border:1px solid var(--df-line); color:var(--df-muted); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; padding:5px 11px; border-radius:999px;"
 									>sample data</div
 								>
 							{/if}
@@ -306,7 +306,7 @@
 
 				<a
 					href="/ai-studio"
-					style="grid-column:span 2; background:var(--df-ink); color:white; border-radius:8px; padding:24px; display:flex; align-items:center; gap:22px;"
+					style="grid-column:span 2; background:var(--df-panel); color:white; border-radius:8px; padding:24px; display:flex; align-items:center; gap:22px;"
 				>
 					<div style="flex:1; min-width:0;">
 						<div style="font-size:17px; font-weight:700; letter-spacing:-0.02em; margin-bottom:5px;"
@@ -317,7 +317,7 @@
 						>
 					</div>
 					<div
-						style="width:38px; height:38px; border-radius:50%; background:white; color:var(--df-ink); display:flex; align-items:center; justify-content:center; flex-shrink:0;"
+						style="width:38px; height:38px; border-radius:50%; background:var(--df-surface); color:var(--df-ink); display:flex; align-items:center; justify-content:center; flex-shrink:0;"
 					>
 						<ArrowRightIcon size={15} color="currentColor" weight="bold" />
 					</div>

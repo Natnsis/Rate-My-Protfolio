@@ -119,7 +119,7 @@
 		<div class="studio-hero">
 			<div style="min-width:0;">
 				<div
-					style="display:inline-flex; align-items:center; gap:8px; background:white; border:1px solid var(--df-line); border-radius:999px; padding:8px 16px; margin-bottom:22px;"
+					style="display:inline-flex; align-items:center; gap:8px; background:var(--df-surface); border:1px solid var(--df-line); border-radius:999px; padding:8px 16px; margin-bottom:22px;"
 				>
 					<span style="font-size:12.5px; font-weight:600; color:var(--df-accent);">AI Studio</span>
 					<span
@@ -141,10 +141,10 @@
 			<div style="display:flex; align-items:center; justify-content:flex-end; gap:16px; min-width:0;">
 				<div style="display:flex; align-items:center; flex-shrink:0;">
 					<div
-						style="width:70px; flex-shrink:0; height:98px; border-radius:8px; background:white; border:1px solid var(--df-line); transform:rotate(-8deg); margin-right:-20px; "
+						style="width:70px; flex-shrink:0; height:98px; border-radius:8px; background:var(--df-surface); border:1px solid var(--df-line); transform:rotate(-8deg); margin-right:-20px; "
 					></div>
 					<div
-						style="width:112px; flex-shrink:0; height:132px; border-radius:8px; background:var(--df-ink); position:relative; z-index:1; "
+						style="width:112px; flex-shrink:0; height:132px; border-radius:8px; background:var(--df-panel); position:relative; z-index:1; "
 					>
 						<div style="padding:14px; display:flex; flex-direction:column; justify-content:space-between; height:100%; box-sizing:border-box;">
 							<div style="font-size:12.5px; font-weight:600; color:white; line-height:1.3;"
@@ -158,7 +158,7 @@
 						</div>
 					</div>
 					<div
-						style="width:70px; flex-shrink:0; height:98px; border-radius:8px; background:white; border:1px solid var(--df-line); transform:rotate(8deg); margin-left:-20px; "
+						style="width:70px; flex-shrink:0; height:98px; border-radius:8px; background:var(--df-surface); border:1px solid var(--df-line); transform:rotate(8deg); margin-left:-20px; "
 					></div>
 				</div>
 				<div
@@ -171,7 +171,7 @@
 
 		<div class="studio-layout" style="display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:22px; align-items:start;">
 			<div style="min-width:0;">
-				<div style="background:white; border-radius:8px; overflow:hidden; box-shadow:var(--df-shadow-2);">
+				<div style="background:var(--df-surface); border-radius:8px; overflow:hidden; box-shadow:var(--df-shadow-2);">
 					<div style="padding:24px 26px 22px 26px; border-bottom:1px solid var(--df-ink-soft);">
 						<div style="font-size:13.5px; font-weight:600; margin-bottom:14px;"
 							>Select a portfolio</div
@@ -188,7 +188,7 @@
 									<button
 										type="button"
 										onclick={() => (aiProjectId = p.id)}
-										style="font-family:inherit; display:flex; align-items:center; gap:9px; padding:11px 18px; border-radius:999px; font-size:13px; font-weight:500; cursor:pointer; background:{aiProjectId === p.id ? ink : 'white'}; color:{aiProjectId === p.id ? 'white' : ink}; border:1px solid {aiProjectId === p.id ? ink : line}; white-space:nowrap;"
+										style="font-family:inherit; display:flex; align-items:center; gap:9px; padding:11px 18px; border-radius:999px; font-size:13px; font-weight:500; cursor:pointer; background:{aiProjectId === p.id ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{aiProjectId === p.id ? 'white' : ink}; border:1px solid {aiProjectId === p.id ? ink : line}; white-space:nowrap;"
 									>
 										<span class="mono" style="font-size:11px; opacity:0.7;">{p.latestVersion.label}</span>
 										{p.title}
@@ -205,7 +205,7 @@
 								<button
 									type="button"
 									onclick={() => (aiMode = mode as keyof typeof modeMeta)}
-									style="font-family:inherit; display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:8px; cursor:pointer; background:{aiMode === mode ? bg : 'white'}; border:1.5px solid {aiMode === mode ? ink : line}; text-align:left;"
+									style="font-family:inherit; display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:8px; cursor:pointer; background:{aiMode === mode ? bg : 'var(--df-surface)'}; border:1.5px solid {aiMode === mode ? ink : line}; text-align:left;"
 								>
 									<div
 										style="width:36px; height:36px; border-radius:10px; background:{meta.accent}; display:flex; align-items:center; justify-content:center; flex-shrink:0;"
@@ -234,7 +234,7 @@
 								type="button"
 								onclick={sendAi}
 								disabled={generating || !selectedProject}
-								style="font-family:inherit; display:flex; align-items:center; gap:10px; background:var(--df-ink); color:white; padding:14px 24px; border:none; border-radius:12px; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; opacity:{generating || !selectedProject ? 0.6 : 1};"
+								style="font-family:inherit; display:flex; align-items:center; gap:10px; background:var(--df-primary); color:white; padding:14px 24px; border:none; border-radius:12px; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; flex-shrink:0; opacity:{generating || !selectedProject ? 0.6 : 1};"
 							>
 								{generating ? 'Generating…' : 'Generate'}
 								<CaretRightIcon size={15} color="currentColor" weight="bold" />
@@ -248,7 +248,7 @@
 
 				{#each messages as m}
 					{@const meta = modeMeta[m.mode]}
-					<div style="background:white; border-radius:8px; padding:22px 24px; margin-top:16px; box-shadow:var(--df-shadow-1);">
+					<div style="background:var(--df-surface); border-radius:8px; padding:22px 24px; margin-top:16px; box-shadow:var(--df-shadow-1);">
 						<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
 							<div style="display:flex; align-items:center; gap:10px;">
 								<meta.Icon size={15} color={meta.accent} weight="regular" />
@@ -287,14 +287,14 @@
 				</div>
 			</div>
 
-			<div style="background:white; border-radius:8px; padding:18px; box-shadow:var(--df-shadow-1);">
+			<div style="background:var(--df-surface); border-radius:8px; padding:18px; box-shadow:var(--df-shadow-1);">
 				<a href="/roasts" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; color:var(--df-ink);">
 					<span style="font-size:13.5px; font-weight:600;">See it in action</span>
 					<CaretRightIcon size={14} color="var(--df-muted)" weight="regular" />
 				</a>
 				{#each samples as s}
 					<div
-						style="background:{s.dark ? ink : bg}; color:{s.dark ? 'white' : ink}; border-radius:8px; padding:14px 16px; margin-bottom:10px;"
+						style="background:{s.dark ? 'var(--df-panel)' : bg}; color:{s.dark ? 'white' : ink}; border-radius:8px; padding:14px 16px; margin-bottom:10px;"
 					>
 						<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
 							<s.Icon size={13} color="currentColor" weight="regular" />
@@ -311,7 +311,7 @@
 
 	{#if toast}
 		<div
-			style="position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--df-ink); color:white; padding:13px 22px; border-radius:999px; font-size:13px; font-weight:500; display:flex; align-items:center; gap:14px; z-index:30;"
+			style="position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--df-primary); color:white; padding:13px 22px; border-radius:999px; font-size:13px; font-weight:500; display:flex; align-items:center; gap:14px; z-index:30;"
 		>
 			<span>{toast}</span>
 			<button type="button" onclick={() => (toast = null)} aria-label="Dismiss" style="background:none; border:none; cursor:pointer; color:white; opacity:0.6; display:flex; align-items:center; padding:0;">

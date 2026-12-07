@@ -60,23 +60,55 @@
 <a
 	href={resolve('/feed')}
 	class="chrome-logo"
-	style="position:fixed; top:24px; left:28px; z-index:20; display:flex; align-items:center; gap:8px;"
+	style="position:fixed; top:24px; left:28px; z-index:20; display:flex; align-items:center; gap:9px;"
 >
-	<div
-		style="width:30px; height:30px; border-radius:8px; background:var(--df-accent); display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:14px;"
+	<svg
+		viewBox="0 0 48 48"
+		fill="none"
+		width="28"
+		height="28"
+		aria-hidden="true"
+		style="filter:drop-shadow(0 0 6px rgba(60,224,255,.75));"
 	>
-		D
-	</div>
-	<span
-		class="chrome-logo-text"
-		style="font-family:var(--font-mono); font-weight:500; font-size:15px; letter-spacing:-0.01em;"
-		>/DEVFOLIO</span
-	>
+		<defs>
+			<linearGradient id="chrome-sw" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+				<stop stop-color="#8ef4ff" />
+				<stop offset=".5" stop-color="#35d8ff" />
+				<stop offset="1" stop-color="#0a86d8" />
+			</linearGradient>
+			<linearGradient id="chrome-sw2" x1="40" y1="10" x2="10" y2="40" gradientUnits="userSpaceOnUse">
+				<stop stop-color="#a6f7ff" />
+				<stop offset="1" stop-color="#0f9ae0" stop-opacity=".25" />
+			</linearGradient>
+		</defs>
+		<g transform="rotate(-32 24 24)">
+			<ellipse
+				cx="24"
+				cy="24"
+				rx="18.5"
+				ry="9.6"
+				stroke="url(#chrome-sw2)"
+				stroke-width="3.1"
+				stroke-linecap="round"
+				stroke-dasharray="58 30"
+				stroke-dashoffset="14"
+			/>
+			<circle cx="41.4" cy="20.6" r="3.1" fill="#bff6ff" />
+		</g>
+		<circle cx="24" cy="24" r="6.6" fill="url(#chrome-sw)" />
+		<circle cx="24" cy="24" r="2.6" fill="#fff" />
+	</svg>
+	<span class="chrome-logo-text" style="display:flex; flex-direction:column; line-height:1;">
+		<span style="font-size:5px; font-weight:600; letter-spacing:0.12em; opacity:0.92; margin:0 0 3px 2px;"
+			>RATE MY PORTFOLIO</span
+		>
+		<span style="font-weight:900; font-size:18px; letter-spacing:-0.01em;">DEVFOLIO</span>
+	</span>
 </a>
 
 <div
 	class="chrome-pill"
-	style="position:fixed; top:24px; right:28px; z-index:20; display:flex; align-items:center; gap:10px; background:white; border-radius:999px; padding:6px 6px 6px 14px; box-shadow:var(--df-shadow-pill);"
+	style="position:fixed; top:24px; right:28px; z-index:20; display:flex; align-items:center; gap:10px; background:rgba(10,14,22,0.55); border:1px solid rgba(255,255,255,0.105); -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%); box-shadow:inset 0 1px 0 rgba(255,255,255,0.03); border-radius:999px; padding:6px 6px 6px 14px;"
 >
 	<a
 		href={resolve('/notifications')}
@@ -85,7 +117,7 @@
 		<BellIcon size={16} color="var(--df-muted)" weight="regular" />
 		{#if unread > 0}
 			<span
-				style="position:absolute; top:1px; right:2px; background:var(--df-red); color:white; font-size:9px; font-weight:700; min-width:13px; height:13px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid white; padding:0 2px;"
+				style="position:absolute; top:1px; right:2px; background:var(--df-red); color:white; font-size:9px; font-weight:700; min-width:13px; height:13px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--df-surface); padding:0 2px;"
 				>{unread > 99 ? '99+' : unread}</span
 			>
 		{/if}
@@ -93,13 +125,13 @@
 	<a
 		href={resolve('/upload')}
 		class="chrome-new-post"
-		style="background:var(--df-warm); color:white; padding:8px 16px; border-radius:999px; font-weight:600; font-size:13px; white-space:nowrap;"
+		style="background:var(--df-primary); color:white; padding:9px 18px; border-radius:12px; font-weight:500; font-size:13px; white-space:nowrap;"
 	>
 		+ New Post
 	</a>
 	<a href={resolve('/profile')}>
 		<div
-			style="width:34px; height:34px; border-radius:50%; background:var(--df-ink); color:white; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; letter-spacing:0.01em;"
+			style="width:34px; height:34px; border-radius:50%; background:var(--df-primary); color:white; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; letter-spacing:0.01em;"
 		>
 			{initials}
 		</div>
@@ -108,7 +140,7 @@
 
 <div
 	class="chrome-rail"
-	style="position:fixed; left:28px; top:50%; transform:translateY(-50%); z-index:20; display:flex; flex-direction:column; align-items:center; gap:6px; background:white; border-radius:12px; padding:10px 8px; box-shadow:var(--df-shadow-rail);"
+	style="position:fixed; left:28px; top:50%; transform:translateY(-50%); z-index:20; display:flex; flex-direction:column; align-items:center; gap:6px; background:rgba(10,14,22,0.55); border:1px solid rgba(255,255,255,0.105); -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%); box-shadow:inset 0 1px 0 rgba(255,255,255,0.03); border-radius:16px; padding:10px 8px;"
 >
 	{#each items as { key, href, label, Icon } (key)}
 		<a
@@ -146,7 +178,7 @@
 			right: 16px !important;
 			padding: 6px !important;
 			border-radius: 50% !important;
-			box-shadow: var(--df-shadow-pill) !important;
+			
 			gap: 0 !important;
 		}
 		.chrome-new-post {

@@ -93,7 +93,7 @@
 	.df-md :global(pre) {
 		margin: 10px 0;
 		padding: 12px 14px;
-		background: var(--df-ink);
+		background: var(--df-panel);
 		color: white;
 		border-radius: 8px;
 		overflow-x: auto;

@@ -131,7 +131,7 @@
 			<div style="padding-top:38px;">
 				<div style="display:flex; gap:12px; margin-bottom:20px;">
 					<div
-						style="flex:1; min-width:0; display:flex; align-items:center; gap:10px; background:white; border:1px solid var(--df-line); border-radius:999px; padding:14px 20px;"
+						style="flex:1; min-width:0; display:flex; align-items:center; gap:10px; background:var(--df-surface); border:1px solid var(--df-line); border-radius:999px; padding:14px 20px;"
 					>
 						<MagnifyingGlassIcon size={17} color="var(--df-muted)" style="flex-shrink:0;" />
 						<input
@@ -144,7 +144,7 @@
 					<button
 						type="button"
 						onclick={() => (sortIndex = (sortIndex + 1) % sorts.length)}
-						style="font-family:inherit; display:flex; align-items:center; gap:12px; background:white; border:1px solid var(--df-line); border-radius:999px; padding:14px 20px; cursor:pointer; white-space:nowrap; color:var(--df-ink);"
+						style="font-family:inherit; display:flex; align-items:center; gap:12px; background:var(--df-surface); border:1px solid var(--df-line); border-radius:999px; padding:14px 20px; cursor:pointer; white-space:nowrap; color:var(--df-ink);"
 					>
 						<ArrowClockwiseIcon size={16} color="var(--df-muted)" />
 						<span style="font-size:14px; font-weight:500;">{sortLabel}</span>
@@ -157,7 +157,7 @@
 						<button
 							type="button"
 							onclick={() => (filter = label)}
-							style="font-family:inherit; background:{filter === label ? ink : 'white'}; color:{filter === label ? 'white' : ink}; border:1px solid {filter === label ? ink : line}; font-size:13px; font-weight:500; padding:9px 18px; border-radius:999px; cursor:pointer; white-space:nowrap;"
+							style="font-family:inherit; background:{filter === label ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{filter === label ? 'white' : ink}; border:1px solid {filter === label ? ink : line}; font-size:13px; font-weight:500; padding:9px 18px; border-radius:999px; cursor:pointer; white-space:nowrap;"
 							>{label}</button
 						>
 					{/each}
@@ -185,11 +185,11 @@
 				{/each}
 			</div>
 		{:else if errorMsg}
-			<div style="background:white; border-radius:8px; padding:40px; text-align:center; color:var(--df-red);"
+			<div style="background:var(--df-surface); border-radius:8px; padding:40px; text-align:center; color:var(--df-red);"
 				>{errorMsg}</div
 			>
 		{:else if portfolios.length === 0}
-			<div style="background:white; border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-muted);">
+			<div style="background:var(--df-surface); border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-muted);">
 				Nothing matches yet. Try a different tag or search.
 			</div>
 		{:else}
@@ -274,7 +274,7 @@
 					onclick={() => {
 						if (!allShown) shown = portfolios.length;
 					}}
-					style="font-family:inherit; display:flex; align-items:center; gap:10px; background:white; border:1px solid var(--df-line); border-radius:999px; padding:13px 26px; font-size:13.5px; font-weight:500; cursor:pointer; color:var(--df-ink);"
+					style="font-family:inherit; display:flex; align-items:center; gap:10px; background:var(--df-surface); border:1px solid var(--df-line); border-radius:999px; padding:13px 26px; font-size:13.5px; font-weight:500; cursor:pointer; color:var(--df-ink);"
 				>
 					<ArrowCounterClockwiseIcon size={15} color="currentColor" />
 					{allShown ? 'All caught up' : 'Load more'}
@@ -338,23 +338,23 @@
 		align-items: start;
 	}
 	.explore-card {
-		background: white;
+		background: var(--df-surface);
 		border-radius: 14px !important;
 		overflow: hidden;
-		border: 1px solid color-mix(in oklch, var(--df-line) 88%, white);
-		box-shadow: 0 1px 2px rgb(22 29 42 / 3%), 0 8px 24px rgb(22 29 42 / 4%) !important;
+		border: 1px solid var(--df-line);
+		box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%) !important;
 		transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 	}
 	.explore-skeleton {
 		overflow: hidden;
 		border: 1px solid var(--df-line);
 		border-radius: 14px;
-		background: white;
+		background: var(--df-surface);
 	}
 	.explore-skeleton-media,
 	.explore-skeleton-line,
 	.explore-skeleton-avatar {
-		background: linear-gradient(90deg, var(--df-ink-soft) 25%, #f7f8fa 45%, var(--df-ink-soft) 65%);
+		background: linear-gradient(90deg, var(--df-ink-soft) 25%, #1c2532 45%, var(--df-ink-soft) 65%);
 		background-size: 280% 100%;
 		animation: explore-shimmer 1.15s ease-in-out infinite;
 	}
@@ -403,7 +403,7 @@
 	.explore-card:hover {
 		transform: translateY(-3px);
 		border-color: color-mix(in oklch, var(--df-accent) 30%, var(--df-line));
-		box-shadow: 0 14px 34px rgb(22 29 42 / 10%) !important;
+		box-shadow: 0 14px 34px rgb(0 0 0 / 45%), 0 0 0 1px rgb(62 200 228 / 18%) !important;
 	}
 	.explore-card-media {
 		position: relative;
@@ -416,14 +416,14 @@
 		inset: auto 0 0;
 		height: 34%;
 		pointer-events: none;
-		background: linear-gradient(transparent, rgb(20 27 39 / 10%));
+		background: linear-gradient(transparent, rgb(0 0 0 / 35%));
 	}
 	.explore-card-live-preview {
 		display: block;
 		width: 100%;
 		height: 188px !important;
 		border: 0;
-		background: white;
+		background: var(--df-surface);
 		transition: transform 320ms ease;
 		pointer-events: none;
 	}
@@ -463,11 +463,11 @@
 		font-weight: 600;
 		white-space: nowrap;
 		color: var(--df-ink);
-		background: white;
+		background: var(--df-surface);
 		cursor: pointer;
 	}
 	.explore-card-action:hover {
-		background: var(--df-ink);
+		background: var(--df-primary);
 		border-color: var(--df-ink);
 		color: white;
 	}
@@ -490,7 +490,7 @@
 		position: absolute;
 		top: 14px;
 		right: 14px;
-		background: rgba(255,255,255,0.92);
+		background: rgba(8,12,20,0.82);
 		color: var(--df-ink);
 		font-size: 11.5px;
 		font-weight: 600;
@@ -505,8 +505,8 @@
 		height: 188px;
 		background: linear-gradient(
 			135deg,
-			oklch(0.94 0.045 var(--ph-hue)) 0%,
-			oklch(0.98 0.015 var(--ph-hue)) 100%
+			oklch(0.26 0.05 var(--ph-hue)) 0%,
+			oklch(0.17 0.03 var(--ph-hue)) 100%
 		);
 	}
 	.explore-card-placeholder-initials {
@@ -533,7 +533,7 @@
 		letter-spacing: 0.02em;
 		padding: 4px 10px;
 		border-radius: 999px;
-		background: color-mix(in oklch, var(--df-accent) 10%, white);
+		background: color-mix(in oklch, var(--df-accent) 14%, transparent);
 		color: var(--df-accent);
 		border: 1px solid color-mix(in oklch, var(--df-accent) 20%, transparent);
 	}
@@ -557,7 +557,7 @@
 		border: 0;
 		overflow: hidden;
 		border-radius: 14px;
-		background: white;
+		background: var(--df-surface);
 		box-shadow: 0 24px 80px rgb(0 0 0 / 30%);
 	}
 	.preview-toolbar {
@@ -596,7 +596,7 @@
 		place-items: center;
 		border: 0;
 		border-radius: 999px;
-		background: var(--df-ink);
+		background: var(--df-primary);
 		color: white;
 		cursor: pointer;
 		transition: transform 160ms ease, background 160ms ease;
@@ -612,7 +612,7 @@
 		height: 100%;
 		flex: 1;
 		border: 0;
-		background: white;
+		background: var(--df-surface);
 	}
 	@media (max-width: 900px) {
 		.page-container {

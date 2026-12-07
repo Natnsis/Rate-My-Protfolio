@@ -121,18 +121,18 @@
 					onclick={() => (kind = 'New version')}
 					disabled={myPortfolios.length === 0}
 					class="mono"
-					style="font-family:inherit; text-align:left; background:{kind === 'New version' ? ink : 'white'}; color:{kind === 'New version' ? 'white' : ink}; border:1px solid {kind === 'New version' ? ink : line}; border-radius:999px; padding:11px 16px; font-size:11.5px; font-weight:500; cursor:pointer; opacity:{myPortfolios.length === 0 ? 0.45 : 1};"
+					style="font-family:inherit; text-align:left; background:{kind === 'New version' ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{kind === 'New version' ? 'white' : ink}; border:1px solid {kind === 'New version' ? ink : line}; border-radius:999px; padding:11px 16px; font-size:11.5px; font-weight:500; cursor:pointer; opacity:{myPortfolios.length === 0 ? 0.45 : 1};"
 				>New version</button>
 				<button
 					type="button"
 					onclick={() => (kind = 'First post')}
 					class="mono"
-					style="font-family:inherit; text-align:left; background:{kind === 'First post' ? ink : 'white'}; color:{kind === 'First post' ? 'white' : ink}; border:1px solid {kind === 'First post' ? ink : line}; border-radius:999px; padding:11px 16px; font-size:11.5px; font-weight:500; cursor:pointer;"
+					style="font-family:inherit; text-align:left; background:{kind === 'First post' ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{kind === 'First post' ? 'white' : ink}; border:1px solid {kind === 'First post' ? ink : line}; border-radius:999px; padding:11px 16px; font-size:11.5px; font-weight:500; cursor:pointer;"
 				>First post</button>
 			</div>
 
 			<div>
-				<div style="border-radius:8px; border:1px solid var(--df-line); background:white; padding:38px 32px; text-align:center; margin-bottom:24px;">
+				<div style="border-radius:8px; border:1px solid var(--df-line); background:var(--df-surface); padding:38px 32px; text-align:center; margin-bottom:24px;">
 				<div style="font-size:18px; font-weight:700; margin-bottom:4px;">Link your project</div>
 					<div style="font-size:13.5px; color:var(--df-muted); margin-bottom:20px; max-width:380px; margin-left:auto; margin-right:auto;"
 						>Drop the live URL and we'll auto-capture a real screenshot for the cover.</div
@@ -148,7 +148,7 @@
 								id="project-url"
 								bind:value={url}
 								placeholder="https://yourapp.com"
-								style="width:100%; background:white; border:1px solid {urlTouched ? accent : line}; border-radius:8px; padding:13px 16px 13px 40px; font-size:14px; outline:none; color:inherit;"
+								style="width:100%; background:var(--df-surface); border:1px solid {urlTouched ? accent : line}; border-radius:8px; padding:13px 16px 13px 40px; font-size:14px; outline:none; color:inherit;"
 							/>
 						</div>
 					</div>
@@ -166,7 +166,7 @@
 							id="title"
 							bind:value={title}
 							placeholder="What's it called?"
-							style="width:100%; box-sizing:border-box; background:white; border:1px solid var(--df-line); border-radius:12px; padding:13px 16px; font-size:14px; outline:none; color:inherit;"
+							style="width:100%; box-sizing:border-box; background:var(--df-surface); border:1px solid var(--df-line); border-radius:12px; padding:13px 16px; font-size:14px; outline:none; color:inherit;"
 						/>
 					</div>
 				{/if}
@@ -191,7 +191,7 @@
 						maxlength={charMax}
 						placeholder="What makes this version special? What did you change?"
 						rows={5}
-						style="width:100%; background:white; border:1px solid var(--df-line); border-radius:12px; padding:13px 16px; font-size:14px; line-height:1.6; outline:none; color:inherit; resize:vertical;"
+						style="width:100%; background:var(--df-surface); border:1px solid var(--df-line); border-radius:12px; padding:13px 16px; font-size:14px; line-height:1.6; outline:none; color:inherit; resize:vertical;"
 					></textarea>
 				</div>
 
@@ -219,7 +219,7 @@
 								{/if}
 								<select
 									bind:value={selectedPortfolioId}
-									style="flex:1; min-width:0; background:white; border:1px solid var(--df-line); border-radius:10px; padding:11px 14px; font-size:13.5px; outline:none; color:inherit;"
+									style="flex:1; min-width:0; background:var(--df-surface); border:1px solid var(--df-line); border-radius:10px; padding:11px 14px; font-size:13.5px; outline:none; color:inherit;"
 								>
 									{#each myPortfolios as p}
 										<option value={p.id}>{p.title} · {p.latestVersion.label} · {p.versionCount} version{p.versionCount === 1 ? '' : 's'}</option>
@@ -239,7 +239,7 @@
 						type="button"
 						onclick={submit}
 						disabled={submitting}
-						style="font-family:inherit; display:flex; align-items:center; gap:10px; background:var(--df-ink); color:white; border:none; border-radius:999px; padding:13px 26px; font-size:14px; font-weight:600; cursor:pointer; opacity:{submitting ? 0.6 : 1};"
+						style="font-family:inherit; display:flex; align-items:center; gap:10px; background:var(--df-primary); color:white; border:none; border-radius:999px; padding:13px 26px; font-size:14px; font-weight:600; cursor:pointer; opacity:{submitting ? 0.6 : 1};"
 					>
 						{submitting ? 'Publishing…' : 'Publish post'}
 						<PaperPlaneTiltIcon size={14} color="currentColor" weight="regular" />

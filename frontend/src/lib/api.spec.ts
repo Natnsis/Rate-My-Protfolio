@@ -81,14 +81,52 @@ describe('apiFetch', () => {
 		const err = await apiFetch('/ai/generate', { method: 'POST', body: {} }).catch((e) => e);
 		expect(err).toBeInstanceOf(ApiError);
 		expect((err as ApiError).status).toBe(422);
-		expect((err as ApiError).message).toBe('mode must be roast, feedback or suggestions');
+		expect((err as ApiError).message).toBe('Mode must be roast, feedback or suggestions.');
 	});
 
-	it('falls back to a generic message when the body has no error field', async () => {
+	it('falls back to a friendly message when the body has no error field', async () => {
 		vi.mocked(fetch).mockResolvedValueOnce(await jsonResponse(404, { detail: 'nope' }));
 		const err = (await apiFetch('/portfolios/99').catch((e) => e)) as ApiError;
 		expect(err.status).toBe(404);
-		expect(err.message).toContain('404');
+		expect(err.message).not.toContain('404');
+		expect(err.message).toBe("We couldn't reach DevFolio right now. Please try again in a moment.");
+	});
+
+	it('never shows raw server errors for 5xx responses', async () => {
+		vi.mocked(fetch).mockResolvedValueOnce(
+			await jsonResponse(503, {
+				error: 'AI Studio is not configured yet — set GROQ_API_KEY on the server'
+			})
+		);
+		const err = (await apiFetch('/ai/generate', { method: 'POST', body: {} }).catch(
+			(e) => e
+		)) as ApiError;
+		expect(err.message).toBe(
+			'DevFolio is temporarily unavailable. Please try again in a few minutes.'
+		);
+	});
+
+	it('translates validation errors into field messages', async () => {
+		vi.mocked(fetch).mockResolvedValueOnce(
+			await jsonResponse(400, {
+				error:
+					"Key: 'registerRequest.Password' Error:Field validation for 'Password' failed on the 'min' tag"
+			})
+		);
+		const err = (await apiFetch('/auth/register', { method: 'POST', body: {} }).catch(
+			(e) => e
+		)) as ApiError;
+		expect(err.message).toBe('Password must be at least 8 characters.');
+	});
+
+	it('tidies plain server messages into sentences', async () => {
+		vi.mocked(fetch).mockResolvedValueOnce(
+			await jsonResponse(401, { error: 'invalid email or password' })
+		);
+		const err = (await apiFetch('/auth/login', { method: 'POST', body: {} }).catch(
+			(e) => e
+		)) as ApiError;
+		expect(err.message).toBe('Invalid email or password.');
 	});
 
 	it('throws ApiError status 0 on network failure', async () => {

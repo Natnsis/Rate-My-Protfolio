@@ -46,7 +46,7 @@
           linear-gradient(225deg, var(--df-ink-soft) 25%, transparent 25%) -12px 0 / 24px 24px,
           linear-gradient(45deg, var(--df-ink-soft) 25%, transparent 25%) 0 0 / 24px 24px,
           linear-gradient(315deg, var(--df-ink-soft) 25%, transparent 25%) 0 0 / 24px 24px,
-          #f2f4f6;
+          var(--df-surface);
         background-blend-mode: overlay; color: var(--df-muted); font-size: 13px; font-weight: 500; text-align:center; overflow:hidden; {style}"
 	>
 		<span style="padding:0 12px; text-align:center;">{placeholder}</span>

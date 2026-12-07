@@ -118,7 +118,7 @@
 				onclick={markAllRead}
 				disabled={counts === 0 || updating}
 				class="mono"
-				style="display:flex; align-items:center; gap:8px; border:1px solid var(--df-line); background:white; color:var(--df-ink); border-radius:999px; padding:10px 18px; font-size:12px; font-weight:500; cursor:pointer; white-space:nowrap;"
+				style="display:flex; align-items:center; gap:8px; border:1px solid var(--df-line); background:var(--df-surface); color:var(--df-ink); border-radius:999px; padding:10px 18px; font-size:12px; font-weight:500; cursor:pointer; white-space:nowrap;"
 			>
 				<CheckIcon size={13} color="currentColor" weight="regular" />
 				{updating ? 'Marking…' : 'Mark all read'}
@@ -130,7 +130,7 @@
 				<button
 					type="button"
 					onclick={() => (filter = f)}
-					style="font-family:inherit; background:{filter === f ? ink : 'white'}; color:{filter === f ? 'white' : ink}; border:1px solid {filter === f ? ink : line}; font-size:13px; font-weight:500; padding:9px 18px; border-radius:999px; cursor:pointer;"
+					style="font-family:inherit; background:{filter === f ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{filter === f ? 'white' : ink}; border:1px solid {filter === f ? ink : line}; font-size:13px; font-weight:500; padding:9px 18px; border-radius:999px; cursor:pointer;"
 					>{f}</button
 				>
 			{/each}
@@ -139,10 +139,10 @@
 		{#if loading}
 			<div style="padding:60px 0; text-align:center; color:var(--df-muted);">Loading…</div>
 		{:else if errorMsg}
-			<div style="background:white; border-radius:8px; padding:40px; text-align:center; color:var(--df-red);">{errorMsg}</div>
+			<div style="background:var(--df-surface); border-radius:8px; padding:40px; text-align:center; color:var(--df-red);">{errorMsg}</div>
 		{:else if shown.length === 0}
 			<div
-				style="background:white; border-radius:8px; padding:48px 24px; text-align:center; color:var(--df-muted); box-shadow:var(--df-shadow-1);"
+				style="background:var(--df-surface); border-radius:8px; padding:48px 24px; text-align:center; color:var(--df-muted); box-shadow:var(--df-shadow-1);"
 			>
 				You're all caught up.
 			</div>
@@ -159,7 +159,7 @@
 							href={n.portfolio ? `/post/${n.portfolio.id}` : '/notifications'}
 							onclick={(event) => openNotification(event, n)}
 							aria-label={`Open notification: ${n.message}`}
-							style="color:inherit; background:white; border-radius:8px; padding:16px 18px; margin-bottom:12px; display:flex; gap:14px; align-items:center; box-shadow:var(--df-shadow-1);"
+							style="color:inherit; background:var(--df-surface); border-radius:8px; padding:16px 18px; margin-bottom:12px; display:flex; gap:14px; align-items:center; box-shadow:var(--df-shadow-1);"
 						>
 							<div
 								style="width:40px; height:40px; border-radius:12px; background:{n.read ? soft : accentSoft}; display:flex; align-items:center; justify-content:center; flex-shrink:0;"
@@ -193,7 +193,7 @@
 							href={n.portfolio ? `/post/${n.portfolio.id}` : '/notifications'}
 							onclick={(event) => openNotification(event, n)}
 							aria-label={`Open notification: ${n.message}`}
-							style="color:inherit; background:white; border-radius:8px; padding:16px 18px; margin-bottom:12px; display:flex; gap:14px; align-items:center; box-shadow:var(--df-shadow-1);"
+							style="color:inherit; background:var(--df-surface); border-radius:8px; padding:16px 18px; margin-bottom:12px; display:flex; gap:14px; align-items:center; box-shadow:var(--df-shadow-1);"
 						>
 							<div
 								style="width:40px; height:40px; border-radius:12px; background:{n.read ? soft : accentSoft}; display:flex; align-items:center; justify-content:center; flex-shrink:0;"

@@ -86,7 +86,7 @@
 			</div>
 			<div style="display:flex; align-items:center; justify-content:flex-end; gap:20px;">
 				<div
-					style="width:132px; height:132px; border-radius:12px; background:var(--df-ink); display:flex; align-items:center; justify-content:center; "
+					style="width:132px; height:132px; border-radius:12px; background:var(--df-panel); display:flex; align-items:center; justify-content:center; "
 				>
 					<ChartLineUpIcon size={48} color="white" weight="regular" />
 				</div>
@@ -102,7 +102,7 @@
 				<button
 					type="button"
 					onclick={() => (timeframe = label)}
-					style="font-family:inherit; background:{timeframe === label ? ink : 'white'}; color:{timeframe === label ? 'white' : ink}; border:1px solid {timeframe === label ? ink : line}; font-size:13.5px; font-weight:500; padding:10px 22px; border-radius:999px; cursor:pointer; white-space:nowrap;"
+					style="font-family:inherit; background:{timeframe === label ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{timeframe === label ? 'white' : ink}; border:1px solid {timeframe === label ? ink : line}; font-size:13.5px; font-weight:500; padding:10px 22px; border-radius:999px; cursor:pointer; white-space:nowrap;"
 					>{label}</button
 				>
 			{/each}
@@ -110,13 +110,13 @@
 
 		<div class="board-layout" style="display:grid; grid-template-columns:212px minmax(0,1fr) 300px; gap:22px; align-items:start;">
 			<div
-				style="background:white; border-radius:8px; padding:10px; box-shadow:var(--df-shadow-1);"
+				style="background:var(--df-surface); border-radius:8px; padding:10px; box-shadow:var(--df-shadow-1);"
 			>
 				{#each categories as c}
 					<button
 						type="button"
 						onclick={() => (category = c)}
-						style="font-family:inherit; width:100%; display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:8px; cursor:pointer; background:{category === c ? ink : 'transparent'}; color:{category === c ? 'white' : ink}; border:none; margin-bottom:2px; text-align:left;"
+						style="font-family:inherit; width:100%; display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:8px; cursor:pointer; background:{category === c ? 'var(--df-primary)' : 'transparent'}; color:{category === c ? 'white' : ink}; border:none; margin-bottom:2px; text-align:left;"
 					>
 						<span style="font-size:13.5px; font-weight:500; flex:1;">{c}</span>
 						<CaretRightIcon
@@ -133,7 +133,7 @@
 					>
 					<a
 						href="/upload"
-						style="display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--df-ink); color:white;"
+						style="display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--df-panel); color:white;"
 					>
 						<ArrowRightIcon size={14} color="currentColor" weight="regular" />
 					</a>
@@ -142,7 +142,7 @@
 
 			<div
 				class="board-rows"
-				style="background:white; border-radius:8px; overflow:hidden; box-shadow:var(--df-shadow-1);"
+				style="background:var(--df-surface); border-radius:8px; overflow:hidden; box-shadow:var(--df-shadow-1);"
 			>
 				{#if loading}
 					<div style="padding:60px 0; text-align:center; color:var(--df-muted);">Loading…</div>
@@ -186,7 +186,7 @@
 								{/if}
 								{#if r.morePortfolios > 0}
 									<div
-										style="width:38px; height:44px; border-radius:7px; background:var(--df-ink); color:white; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; flex-shrink:0;"
+										style="width:38px; height:44px; border-radius:7px; background:var(--df-ink-soft); border:1px solid var(--df-line); color:var(--df-ink); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; flex-shrink:0;"
 										>+{r.morePortfolios}</div
 									>
 								{/if}
@@ -219,7 +219,7 @@
 			</div>
 
 			<div style="display:flex; flex-direction:column; gap:16px;">
-				<div style="background:white; border-radius:8px; padding:20px; box-shadow:var(--df-shadow-1);">
+				<div style="background:var(--df-surface); border-radius:8px; padding:20px; box-shadow:var(--df-shadow-1);">
 					<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
 						<span style="font-size:13.5px; font-weight:600;">Top Developer</span>
 						<a href="/profile" style="font-size:12px; color:var(--df-muted);">View all →</a>
@@ -256,11 +256,11 @@
 								/>
 								<a
 									href={`/post/${topDev.topPortfolioId}`}
-									style="position:absolute; bottom:12px; right:12px; display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.94); border-radius:999px; padding:7px 8px 7px 14px; font-size:12px; font-weight:600; color:var(--df-ink);"
+									style="position:absolute; bottom:12px; right:12px; display:flex; align-items:center; gap:8px; background:rgba(8,12,20,0.82); border-radius:999px; padding:7px 8px 7px 14px; font-size:12px; font-weight:600; color:var(--df-ink);"
 								>
 									View portfolio
 									<span
-										style="width:22px; height:22px; border-radius:50%; background:var(--df-ink); color:white; display:flex; align-items:center; justify-content:center;"
+										style="width:22px; height:22px; border-radius:50%; background:var(--df-primary); color:white; display:flex; align-items:center; justify-content:center;"
 									>
 										<ArrowRightIcon size={11} color="currentColor" weight="bold" />
 									</span>
@@ -273,7 +273,7 @@
 				</div>
 
 				{#if topStack}
-					<div style="background:white; border-radius:8px; padding:20px; box-shadow:var(--df-shadow-1);">
+					<div style="background:var(--df-surface); border-radius:8px; padding:20px; box-shadow:var(--df-shadow-1);">
 						<div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
 							<ChartLineUpIcon size={15} color="var(--df-ink)" weight="regular" />
 							<span style="font-size:13.5px; font-weight:600;">Most rated stack</span>
@@ -293,7 +293,7 @@
 					</div>
 				{/if}
 
-				<div style="background:white; border-radius:8px; padding:22px; box-shadow:var(--df-shadow-1);">
+				<div style="background:var(--df-surface); border-radius:8px; padding:22px; box-shadow:var(--df-shadow-1);">
 					<div style="font-size:13.5px; font-weight:600; margin-bottom:6px;">How the board works</div>
 					<div style="font-size:13px; line-height:1.6; color:var(--df-muted);"
 						>Every like on your versions counts toward your rank. Boards reset weekly; all-time
