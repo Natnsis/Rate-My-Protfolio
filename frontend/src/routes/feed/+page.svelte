@@ -13,7 +13,8 @@
 	const muted = 'var(--df-muted)';
 
 	let tab = $state('Trending');
-	const tabs = ['Following', 'Trending', 'Newest'];
+	// No follow graph exists yet, so only the sorts the API actually supports are offered.
+	const tabs = ['Trending', 'Newest'];
 
 	let items = $state<PortfolioSummary[]>([]);
 	let topRows = $state<LeaderboardRow[]>([]);
@@ -94,8 +95,18 @@
 				>{errorMsg}</div
 			>
 		{:else if !hero}
-			<div style="background:var(--df-surface); border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-muted);">
-				Nobody's posted yet. <a href="/upload" style="color:var(--df-accent); font-weight:600;">Be the first.</a>
+			<div
+				style="border:1px solid var(--df-line); border-radius:20px; padding:64px 24px; text-align:center; background:radial-gradient(60% 70% at 50% 100%, rgb(25 127 255 / 8%), transparent 70%), var(--df-surface);"
+			>
+				<div style="font-size:22px; font-weight:800; letter-spacing:-0.02em; margin-bottom:8px;">Nobody's posted yet</div>
+				<div style="font-size:14px; color:var(--df-muted); margin-bottom:24px;">
+					Post the first version and get real developers rating your UI, UX and code.
+				</div>
+				<a
+					href="/upload"
+					style="display:inline-block; background:var(--df-primary); color:white; padding:14px 26px; border-radius:14px; font-weight:500; font-size:14.5px;"
+					>Post your first version</a
+				>
 			</div>
 		{:else}
 			<div class="feed-grid" style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px; margin-bottom:18px;">
@@ -354,7 +365,7 @@
 			--hd-offset: 60px;
 		}
 		.feed-header {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			align-items: start;
 			gap: 16px;
 		}
@@ -367,7 +378,7 @@
 	}
 	@media (max-width: 720px) {
 		.feed-grid {
-			grid-template-columns: 1fr !important;
+			grid-template-columns: minmax(0, 1fr) !important;
 		}
 		.feed-grid > :global(*) {
 			grid-column: span 1 !important;

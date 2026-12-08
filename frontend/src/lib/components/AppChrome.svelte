@@ -125,9 +125,9 @@
 	<a
 		href={resolve('/upload')}
 		class="chrome-new-post"
-		style="background:var(--df-primary); color:white; padding:9px 18px; border-radius:12px; font-weight:500; font-size:13px; white-space:nowrap;"
+		style="display:inline-flex; align-items:center; gap:5px; background:var(--df-primary); color:white; padding:9px 18px; border-radius:12px; font-weight:500; font-size:13px; white-space:nowrap;"
 	>
-		+ New Post
+		+<span class="chrome-new-post-label">New Post</span>
 	</a>
 	<a href={resolve('/profile')}>
 		<div
@@ -169,25 +169,29 @@
 
 <style>
 	@media (max-width: 640px) {
+		/* Phone: logo + actions become a top bar, navigation sits alone at the bottom. */
 		.chrome-logo {
-			display: none !important;
+			top: 16px !important;
+			left: 16px !important;
 		}
 		.chrome-pill {
-			top: auto !important;
-			bottom: 16px !important;
-			right: 16px !important;
-			padding: 6px !important;
-			border-radius: 50% !important;
-			
-			gap: 0 !important;
+			top: 10px !important;
+			right: 12px !important;
+			padding: 4px 4px 4px 6px !important;
+			gap: 6px !important;
 		}
 		.chrome-new-post {
-			display: none !important;
+			padding: 7px 13px !important;
+			font-size: 16px !important;
+			line-height: 1;
+		}
+		.chrome-new-post-label {
+			display: none;
 		}
 		.chrome-rail {
 			left: 50% !important;
 			top: auto !important;
-			bottom: 16px !important;
+			bottom: 14px !important;
 			right: auto !important;
 			transform: translateX(-50%) !important;
 			flex-direction: row !important;
@@ -208,6 +212,10 @@
 			width: 1px !important;
 			height: 20px !important;
 			margin: 0 2px !important;
+		}
+		/* keep the last bit of every page clear of the fixed bottom rail */
+		:global(body:has(.chrome-rail)) {
+			padding-bottom: 84px;
 		}
 	}
 </style>

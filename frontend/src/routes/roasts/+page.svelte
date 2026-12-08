@@ -27,7 +27,8 @@
 	let errorMsg = $state('');
 
 	// Composer
-	let myPortfolios = $state<PortfolioSummary[]>([]);
+	// Roasts are feedback on someone else's work, so the composer lists community portfolios.
+	let roastable = $state<PortfolioSummary[]>([]);
 	let composerPortfolioId = $state<number | null>(null);
 	let composerBody = $state('');
 	let composerStars = $state(4);
@@ -66,10 +67,10 @@
 
 	$effect(() => {
 		if (!auth.isAuthenticated) return;
-		apiFetch<PortfolioSummary[]>('/portfolios?mine=true&limit=50')
+		apiFetch<PortfolioSummary[]>('/portfolios?sort=latest&limit=50')
 			.then((list) => {
-				myPortfolios = list;
-				if (list.length > 0) composerPortfolioId = list[0].id;
+				roastable = list.filter((p) => p.user.id !== auth.user?.id);
+				if (roastable.length > 0) composerPortfolioId = roastable[0].id;
 			})
 			.catch(() => {});
 	});
@@ -77,13 +78,12 @@
 	async function postRoast() {
 		composerError = '';
 		if (!composerPortfolioId) {
-			composerError = 'Post a portfolio first before you can roast one.';
+			composerError = 'Pick a portfolio to roast first.';
 			return;
 		}
 		if (!composerBody.trim()) return;
 		posting = true;
 		try {
-			const portfolio = myPortfolios.find((p) => p.id === composerPortfolioId);
 			const created = await apiFetch<Roast>('/roasts', {
 				method: 'POST',
 				body: {
@@ -147,15 +147,15 @@
 				<div
 					style="background:var(--df-surface); border-radius:8px; padding:18px; margin-bottom:16px; box-shadow:var(--df-shadow-1);"
 				>
-					{#if myPortfolios.length > 0}
+					{#if roastable.length > 0}
 						<div style="display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
 							<select
 								bind:value={composerPortfolioId}
 								class="mono"
 								style="background:var(--df-ink-soft); border:none; border-radius:999px; padding:8px 14px; font-size:12px; color:var(--df-ink); outline:none;"
 							>
-								{#each myPortfolios as p}
-									<option value={p.id}>{p.title}</option>
+								{#each roastable as p (p.id)}
+									<option value={p.id}>{p.title} · {p.user.name}</option>
 								{/each}
 							</select>
 							<div style="display:flex; gap:2px;">
@@ -180,15 +180,15 @@
 						<input
 							bind:value={composerBody}
 							onkeydown={(e) => e.key === 'Enter' && postRoast()}
-							placeholder={myPortfolios.length > 0 ? 'Roast it: be honest, be kind' : 'Post a portfolio first to leave a roast'}
-							disabled={myPortfolios.length === 0}
+							placeholder={roastable.length > 0 ? 'Roast it: be honest, be kind' : 'No community portfolios to roast yet'}
+							disabled={roastable.length === 0}
 							style="flex:1; border:none; outline:none; background:transparent; font-size:14px; color:inherit;"
 						/>
 						<button
 							type="button"
 							aria-label="Send"
 							onclick={postRoast}
-							disabled={posting || myPortfolios.length === 0}
+							disabled={posting || roastable.length === 0}
 							style="width:38px; height:38px; border-radius:50%; background:var(--df-primary); color:white; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; flex-shrink:0; opacity:{posting ? 0.6 : 1};"
 						>
 							<PaperPlaneTiltIcon size={15} color="currentColor" weight="regular" />
@@ -354,7 +354,7 @@
 			--hd-offset: 60px;
 		}
 		.roasts-layout {
-			grid-template-columns: 1fr !important;
+			grid-template-columns: minmax(0, 1fr) !important;
 		}
 	}
 	@media (max-width: 640px) {

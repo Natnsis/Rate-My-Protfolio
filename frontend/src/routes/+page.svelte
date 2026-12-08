@@ -2046,7 +2046,7 @@
 		}
 		.split,
 		.split.end {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 20px;
 		}
 		.head {
@@ -2055,7 +2055,7 @@
 			gap: 24px;
 		}
 		.row {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 6px;
 		}
 	}

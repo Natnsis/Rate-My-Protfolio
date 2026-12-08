@@ -332,10 +332,10 @@
 			--hd-offset: 60px;
 		}
 		.board-header {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.board-layout {
-			grid-template-columns: 1fr !important;
+			grid-template-columns: minmax(0, 1fr) !important;
 		}
 	}
 	@media (max-width: 640px) {

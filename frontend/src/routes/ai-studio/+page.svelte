@@ -86,7 +86,12 @@
 			];
 			prompt = '';
 		} catch (err) {
-			generateError = err instanceof ApiError ? err.message : 'Could not reach AI Studio.';
+			generateError =
+				err instanceof ApiError
+					? err.status === 503
+						? "AI Studio isn't available right now. Please try again a bit later."
+						: err.message
+					: 'Could not reach AI Studio.';
 		} finally {
 			generating = false;
 		}
@@ -348,13 +353,13 @@
 			--hd-offset: 60px;
 		}
 		.studio-hero {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.studio-hero > :global(*:last-child) {
 			justify-content: flex-start;
 		}
 		.studio-layout {
-			grid-template-columns: 1fr !important;
+			grid-template-columns: minmax(0, 1fr) !important;
 		}
 	}
 	@media (max-width: 640px) {

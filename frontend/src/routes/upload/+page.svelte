@@ -1,10 +1,7 @@
 <script lang="ts">
 	import AppChrome from '$lib/components/AppChrome.svelte';
 	import Avatar from '$lib/components/Avatar.svelte';
-	import {
-		PaperPlaneTiltIcon,
-		LinkSimpleIcon
-	} from 'phosphor-svelte';
+	import { PaperPlaneTiltIcon, LinkSimpleIcon } from 'phosphor-svelte';
 	import Screenshot from '$lib/components/Screenshot.svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
@@ -22,6 +19,11 @@
 	let title = $state('');
 	let writeup = $state('');
 	let kind = $state<'New version' | 'First post'>('New version');
+	// Same tags Explore filters on; only a first post carries tags (versions inherit them).
+	const TAGS = ['Web', 'Mobile', 'Design Systems', 'UI/UX', '3D', 'AI Tools', 'Backend'];
+	let tags = $state<string[]>([]);
+	const toggleTag = (t: string) =>
+		(tags = tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t]);
 	let charMax = 600;
 	let remaining = $derived(charMax - writeup.length);
 	let urlTouched = $derived(url.length > 0);
@@ -32,7 +34,9 @@
 	let submitting = $state(false);
 	let submitError = $state('');
 
-	const selectedPortfolio = $derived(myPortfolios.find((p) => p.id === selectedPortfolioId) ?? null);
+	const selectedPortfolio = $derived(
+		myPortfolios.find((p) => p.id === selectedPortfolioId) ?? null
+	);
 
 	$effect(() => {
 		auth.requireAuth();
@@ -72,7 +76,7 @@
 			if (kind === 'First post') {
 				const created = await apiFetch<{ id: number }>('/portfolios', {
 					method: 'POST',
-					body: { title: title.trim(), note: writeup.trim(), projectUrl: url.trim() }
+					body: { title: title.trim(), note: writeup.trim(), projectUrl: url.trim(), tags }
 				});
 				goto(`/post/${created.id}`);
 			} else {
@@ -92,7 +96,9 @@
 
 <svelte:head><title>Upload — DevFolio</title></svelte:head>
 
-<div style="width:100%; min-height:100vh; background:var(--df-bg); color:var(--df-ink); padding-left:76px;">
+<div
+	style="width:100%; min-height:100vh; background:var(--df-bg); color:var(--df-ink); padding-left:76px;"
+>
 	<AppChrome active="upload" initials={auth.user?.initials} />
 
 	<div class="page-container">
@@ -100,7 +106,9 @@
 			<Avatar name={auth.user?.name ?? ''} size={44} />
 			<div>
 				<div style="font-size:14px; font-weight:600;">Posting as</div>
-				<div class="mono" style="font-size:12px; color:var(--df-muted);">@{auth.user?.username ?? ''}</div>
+				<div class="mono" style="font-size:12px; color:var(--df-muted);">
+					@{auth.user?.username ?? ''}
+				</div>
 			</div>
 		</div>
 
@@ -109,34 +117,59 @@
 		>
 			Share a portfolio<br />the community will love.
 		</div>
-		<p style="font-size:15px; line-height:1.6; color:var(--df-muted); max-width:520px; margin:0 0 30px 0; text-wrap:pretty;">
+		<p
+			style="font-size:15px; line-height:1.6; color:var(--df-muted); max-width:520px; margin:0 0 30px 0; text-wrap:pretty;"
+		>
 			Every post is a <strong style="color:var(--df-ink);">portfolio</strong>. New versions stay
 			grouped on the same post, so a portfolio grows with you.
 		</p>
 
-		<div class="upload-layout" style="display:grid; grid-template-columns:170px minmax(0,1fr); gap:26px; align-items:start;">
+		<div
+			class="upload-layout"
+			style="display:grid; grid-template-columns:170px minmax(0,1fr); gap:26px; align-items:start;"
+		>
 			<div style="display:flex; flex-direction:column; gap:10px;">
 				<button
 					type="button"
 					onclick={() => (kind = 'New version')}
 					disabled={myPortfolios.length === 0}
 					class="mono"
-					style="font-family:inherit; text-align:left; background:{kind === 'New version' ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{kind === 'New version' ? 'white' : ink}; border:1px solid {kind === 'New version' ? ink : line}; border-radius:999px; padding:11px 16px; font-size:11.5px; font-weight:500; cursor:pointer; opacity:{myPortfolios.length === 0 ? 0.45 : 1};"
-				>New version</button>
+					style="font-family:inherit; text-align:left; background:{kind === 'New version'
+						? 'var(--df-primary)'
+						: 'var(--df-surface)'}; color:{kind === 'New version'
+						? 'white'
+						: ink}; border:1px solid {kind === 'New version'
+						? ink
+						: line}; border-radius:999px; padding:11px 16px; font-size:11.5px; font-weight:500; cursor:pointer; opacity:{myPortfolios.length ===
+					0
+						? 0.45
+						: 1};">New version</button
+				>
 				<button
 					type="button"
 					onclick={() => (kind = 'First post')}
 					class="mono"
-					style="font-family:inherit; text-align:left; background:{kind === 'First post' ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{kind === 'First post' ? 'white' : ink}; border:1px solid {kind === 'First post' ? ink : line}; border-radius:999px; padding:11px 16px; font-size:11.5px; font-weight:500; cursor:pointer;"
-				>First post</button>
+					style="font-family:inherit; text-align:left; background:{kind === 'First post'
+						? 'var(--df-primary)'
+						: 'var(--df-surface)'}; color:{kind === 'First post'
+						? 'white'
+						: ink}; border:1px solid {kind === 'First post'
+						? ink
+						: line}; border-radius:999px; padding:11px 16px; font-size:11.5px; font-weight:500; cursor:pointer;"
+					>First post</button
+				>
 			</div>
 
 			<div>
-				<div style="border-radius:8px; border:1px solid var(--df-line); background:var(--df-surface); padding:38px 32px; text-align:center; margin-bottom:24px;">
-				<div style="font-size:18px; font-weight:700; margin-bottom:4px;">Link your project</div>
-					<div style="font-size:13.5px; color:var(--df-muted); margin-bottom:20px; max-width:380px; margin-left:auto; margin-right:auto;"
-						>Drop the live URL and we'll auto-capture a real screenshot for the cover.</div
+				<div
+					style="border-radius:8px; border:1px solid var(--df-line); background:var(--df-surface); padding:38px 32px; text-align:center; margin-bottom:24px;"
+				>
+					<div style="font-size:18px; font-weight:700; margin-bottom:4px;">Link your project</div>
+					<div
+						style="font-size:13.5px; color:var(--df-muted); margin-bottom:20px; max-width:380px; margin-left:auto; margin-right:auto;"
 					>
+						Drop the live URL and we'll auto-capture a real screenshot for the cover.
+					</div>
 					<div style="max-width:480px; margin:0 auto; display:flex; gap:10px; align-items:center;">
 						<div style="flex:1; position:relative;">
 							<LinkSimpleIcon
@@ -147,8 +180,12 @@
 							<input
 								id="project-url"
 								bind:value={url}
-								placeholder="https://yourapp.com"
-								style="width:100%; background:var(--df-surface); border:1px solid {urlTouched ? accent : line}; border-radius:8px; padding:13px 16px 13px 40px; font-size:14px; outline:none; color:inherit;"
+								placeholder={kind === 'New version'
+									? 'https://yourapp.com (blank keeps the last URL)'
+									: 'https://yourapp.com'}
+								style="width:100%; background:var(--df-surface); border:1px solid {urlTouched
+									? accent
+									: line}; border-radius:8px; padding:13px 16px 13px 40px; font-size:14px; outline:none; color:inherit;"
 							/>
 						</div>
 					</div>
@@ -169,6 +206,30 @@
 							style="width:100%; box-sizing:border-box; background:var(--df-surface); border:1px solid var(--df-line); border-radius:12px; padding:13px 16px; font-size:14px; outline:none; color:inherit;"
 						/>
 					</div>
+					<div style="margin-bottom:18px;">
+						<div
+							class="mono"
+							style="font-size:11px; letter-spacing:0.08em; color:var(--df-muted); margin-bottom:8px;"
+						>
+							TAGS <span style="letter-spacing:0;">· helps people find it in Explore</span>
+						</div>
+						<div style="display:flex; flex-wrap:wrap; gap:8px;">
+							{#each TAGS as t (t)}
+								<button
+									type="button"
+									aria-pressed={tags.includes(t)}
+									onclick={() => toggleTag(t)}
+									style="font-family:inherit; font-size:12.5px; font-weight:500; padding:8px 15px; border-radius:999px; cursor:pointer; background:{tags.includes(
+										t
+									)
+										? 'var(--df-primary)'
+										: 'var(--df-surface)'}; color:{tags.includes(t)
+										? 'white'
+										: ink}; border:1px solid {tags.includes(t) ? 'transparent' : line};">{t}</button
+								>
+							{/each}
+						</div>
+					</div>
 				{/if}
 
 				<div style="margin-bottom:18px;">
@@ -181,8 +242,9 @@
 						>
 						<span
 							class="mono"
-							style="font-size:11px; color:{remaining < 100 ? accentDeep : muted}; margin-bottom:8px;"
-							>{remaining}</span
+							style="font-size:11px; color:{remaining < 100
+								? accentDeep
+								: muted}; margin-bottom:8px;">{remaining}</span
 						>
 					</div>
 					<textarea
@@ -200,12 +262,15 @@
 						<div
 							class="mono"
 							style="display:block; font-size:11px; letter-spacing:0.08em; color:var(--df-muted); margin-bottom:8px;"
-							>ATTACHED TO POST</div
 						>
+							ATTACHED TO POST
+						</div>
 						{#if loadingPortfolios}
 							<div style="font-size:13px; color:var(--df-muted);">Loading your portfolios…</div>
 						{:else if myPortfolios.length === 0}
-							<div style="font-size:13px; color:var(--df-muted);">You don't have a portfolio yet. Switch to "First post".</div>
+							<div style="font-size:13px; color:var(--df-muted);">
+								You don't have a portfolio yet. Switch to "First post".
+							</div>
 						{:else}
 							<div style="display:flex; align-items:center; gap:12px;">
 								{#if selectedPortfolio}
@@ -222,7 +287,12 @@
 									style="flex:1; min-width:0; background:var(--df-surface); border:1px solid var(--df-line); border-radius:10px; padding:11px 14px; font-size:13.5px; outline:none; color:inherit;"
 								>
 									{#each myPortfolios as p}
-										<option value={p.id}>{p.title} · {p.latestVersion.label} · {p.versionCount} version{p.versionCount === 1 ? '' : 's'}</option>
+										<option value={p.id}
+											>{p.title} · {p.latestVersion.label} · {p.versionCount} version{p.versionCount ===
+											1
+												? ''
+												: 's'}</option
+										>
 									{/each}
 								</select>
 							</div>
@@ -238,10 +308,16 @@
 					<button
 						type="button"
 						onclick={submit}
-						disabled={submitting}
-						style="font-family:inherit; display:flex; align-items:center; gap:10px; background:var(--df-primary); color:white; border:none; border-radius:999px; padding:13px 26px; font-size:14px; font-weight:600; cursor:pointer; opacity:{submitting ? 0.6 : 1};"
+						disabled={submitting || (kind === 'New version' && loadingPortfolios)}
+						style="font-family:inherit; display:flex; align-items:center; gap:10px; background:var(--df-primary); color:white; border:none; border-radius:999px; padding:13px 26px; font-size:14px; font-weight:600; cursor:pointer; opacity:{submitting
+							? 0.6
+							: 1};"
 					>
-						{submitting ? 'Publishing…' : 'Publish post'}
+						{submitting
+							? 'Publishing…'
+							: kind === 'New version' && loadingPortfolios
+								? 'Loading…'
+								: 'Publish post'}
 						<PaperPlaneTiltIcon size={14} color="currentColor" weight="regular" />
 					</button>
 				</div>
@@ -249,8 +325,9 @@
 				<div
 					class="mono"
 					style="margin-top:16px; font-size:11px; color:var(--df-muted); line-height:1.7;"
-					>PEER REVIEW FIRST.<br />THEN IMPROVE.</div
 				>
+					PEER REVIEW FIRST.<br />THEN IMPROVE.
+				</div>
 			</div>
 		</div>
 	</div>
@@ -267,11 +344,16 @@
 			padding: 32px 20px 48px 20px;
 		}
 		.upload-layout {
-			grid-template-columns: 1fr !important;
+			grid-template-columns: minmax(0, 1fr) !important;
 		}
 		.upload-layout > :global(:first-child) {
 			flex-direction: row !important;
 		}
 	}
+	@media (max-width: 640px) {
+		/* clear the fixed mobile top bar (logo + pill, ~54px) */
+		.page-container {
+			padding-top: 72px;
+		}
+	}
 </style>
-

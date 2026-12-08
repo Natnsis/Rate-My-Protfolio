@@ -109,7 +109,9 @@
 	}}
 />
 
-<div style="width:100%; min-height:100vh; background:var(--df-bg); color:var(--df-ink); padding-left:76px;">
+<div
+	style="width:100%; min-height:100vh; background:var(--df-bg); color:var(--df-ink); padding-left:76px;"
+>
 	<AppChrome active="explore" initials={auth.user?.initials} />
 
 	<div class="page-container">
@@ -117,18 +119,20 @@
 			<div>
 				<div
 					style="font-family:var(--font-mono); font-size:12px; font-weight:500; letter-spacing:0.08em; color:var(--df-muted); margin-bottom:14px;"
-					>CREATIVE MINDS, REAL WORK</div
 				>
+					CREATIVE MINDS, REAL WORK
+				</div>
 				<div
 					style="font-size:clamp(26px, 3.4vw, 36px); font-weight:700; line-height:1.04; letter-spacing:-0.038em; text-wrap:pretty;"
-					>Explore portfolios,<br /><span style="color:var(--df-muted);">not just projects.</span></div
 				>
-				<div style="font-size:14.5px; color:var(--df-muted); margin-top:16px;"
-					>Discover talented developers and every version they ship.</div
-				>
+					Explore portfolios,<br /><span style="color:var(--df-muted);">not just projects.</span>
+				</div>
+				<div style="font-size:14.5px; color:var(--df-muted); margin-top:16px;">
+					Discover talented developers and every version they ship.
+				</div>
 			</div>
 
-			<div style="padding-top:38px;">
+			<div class="explore-controls">
 				<div style="display:flex; gap:12px; margin-bottom:20px;">
 					<div
 						style="flex:1; min-width:0; display:flex; align-items:center; gap:10px; background:var(--df-surface); border:1px solid var(--df-line); border-radius:999px; padding:14px 20px;"
@@ -157,7 +161,13 @@
 						<button
 							type="button"
 							onclick={() => (filter = label)}
-							style="font-family:inherit; background:{filter === label ? 'var(--df-primary)' : 'var(--df-surface)'}; color:{filter === label ? 'white' : ink}; border:1px solid {filter === label ? ink : line}; font-size:13px; font-weight:500; padding:9px 18px; border-radius:999px; cursor:pointer; white-space:nowrap;"
+							style="font-family:inherit; background:{filter === label
+								? 'var(--df-primary)'
+								: 'var(--df-surface)'}; color:{filter === label
+								? 'white'
+								: ink}; border:1px solid {filter === label
+								? ink
+								: line}; font-size:13px; font-weight:500; padding:9px 18px; border-radius:999px; cursor:pointer; white-space:nowrap;"
 							>{label}</button
 						>
 					{/each}
@@ -185,17 +195,25 @@
 				{/each}
 			</div>
 		{:else if errorMsg}
-			<div style="background:var(--df-surface); border-radius:8px; padding:40px; text-align:center; color:var(--df-red);"
-				>{errorMsg}</div
+			<div
+				style="background:var(--df-surface); border-radius:8px; padding:40px; text-align:center; color:var(--df-red);"
 			>
+				{errorMsg}
+			</div>
 		{:else if portfolios.length === 0}
-			<div style="background:var(--df-surface); border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-muted);">
+			<div
+				style="background:var(--df-surface); border-radius:8px; padding:60px 24px; text-align:center; color:var(--df-muted);"
+			>
 				Nothing matches yet. Try a different tag or search.
 			</div>
 		{:else}
 			<div class="explore-grid">
 				{#each visible as ep}
-					<a href={`/post/${ep.id}`} class="explore-card" style="display:flex; flex-direction:column; align-self:start; text-decoration:none; color:inherit;">
+					<a
+						href={`/post/${ep.id}`}
+						class="explore-card"
+						style="display:flex; flex-direction:column; align-self:start; text-decoration:none; color:inherit;"
+					>
 						<div class="explore-card-media">
 							{#if ep.latestVersion.projectUrl}
 								<iframe
@@ -206,10 +224,7 @@
 									title={`${ep.title} mini preview`}
 								></iframe>
 							{:else}
-								<div
-									class="explore-card-placeholder"
-									style="--ph-hue:{placeholderHue(ep.id)};"
-								>
+								<div class="explore-card-placeholder" style="--ph-hue:{placeholderHue(ep.id)};">
 									<div class="explore-card-placeholder-initials">{ep.user.initials}</div>
 								</div>
 							{/if}
@@ -223,16 +238,19 @@
 							<div class="explore-card-author">
 								<Avatar name={ep.user.name} size={42} />
 								<div class="explore-card-person">
-									<div style="font-size:14.5px; font-weight:600; letter-spacing:-0.015em;"
-										>{ep.user.name}</div
-									>
+									<div style="font-size:14.5px; font-weight:600; letter-spacing:-0.015em;">
+										{ep.user.name}
+									</div>
 									<div style="font-size:12.5px; color:var(--df-muted);">{ep.user.role}</div>
 								</div>
 								{#if ep.latestVersion.projectUrl}
 									<button
 										type="button"
 										class="explore-card-action"
-										onclick={(e) => { e.preventDefault(); openPreview(ep.latestVersion.projectUrl!, ep.title); }}
+										onclick={(e) => {
+											e.preventDefault();
+											openPreview(ep.latestVersion.projectUrl!, ep.title);
+										}}
 										aria-label={`Preview ${ep.title}`}
 									>
 										Preview
@@ -252,7 +270,9 @@
 							<div class="explore-card-stats">
 								<div class="explore-card-stat">
 									<StackIcon size={14} color="currentColor" weight="regular" />
-									<span style="font-size:12.5px;">{ep.versionCount} version{ep.versionCount !== 1 ? 's' : ''}</span>
+									<span style="font-size:12.5px;"
+										>{ep.versionCount} version{ep.versionCount !== 1 ? 's' : ''}</span
+									>
 								</div>
 								<div class="explore-card-stat">
 									<HeartIcon size={14} color="currentColor" weight="regular" />
@@ -286,11 +306,7 @@
 
 {#if previewUrl}
 	<div class="preview-backdrop">
-		<dialog
-			open
-			class="preview-dialog"
-			aria-labelledby="preview-title"
-		>
+		<dialog open class="preview-dialog" aria-labelledby="preview-title">
 			<div class="preview-toolbar">
 				<div id="preview-title" class="preview-title">{previewTitle}</div>
 				<a class="preview-external" href={previewUrl} target="_blank" rel="noreferrer">
@@ -342,8 +358,13 @@
 		border-radius: 14px !important;
 		overflow: hidden;
 		border: 1px solid var(--df-line);
-		box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%) !important;
-		transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 30%),
+			0 8px 24px rgb(0 0 0 / 35%) !important;
+		transition:
+			transform 180ms ease,
+			box-shadow 180ms ease,
+			border-color 180ms ease;
 	}
 	.explore-skeleton {
 		overflow: hidden;
@@ -403,7 +424,9 @@
 	.explore-card:hover {
 		transform: translateY(-3px);
 		border-color: color-mix(in oklch, var(--df-accent) 30%, var(--df-line));
-		box-shadow: 0 14px 34px rgb(0 0 0 / 45%), 0 0 0 1px rgb(62 200 228 / 18%) !important;
+		box-shadow:
+			0 14px 34px rgb(0 0 0 / 45%),
+			0 0 0 1px rgb(62 200 228 / 18%) !important;
 	}
 	.explore-card-media {
 		position: relative;
@@ -490,7 +513,7 @@
 		position: absolute;
 		top: 14px;
 		right: 14px;
-		background: rgba(8,12,20,0.82);
+		background: rgba(8, 12, 20, 0.82);
 		color: var(--df-ink);
 		font-size: 11.5px;
 		font-weight: 600;
@@ -599,7 +622,9 @@
 		background: var(--df-primary);
 		color: white;
 		cursor: pointer;
-		transition: transform 160ms ease, background 160ms ease;
+		transition:
+			transform 160ms ease,
+			background 160ms ease;
 	}
 	.preview-close:hover,
 	.preview-close:focus-visible {
@@ -614,14 +639,20 @@
 		border: 0;
 		background: var(--df-surface);
 	}
+	.explore-controls {
+		padding-top: 38px;
+	}
 	@media (max-width: 900px) {
 		.page-container {
 			padding: 32px 24px 48px 24px;
 			--hd-offset: 60px;
 		}
 		.explore-header {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 24px;
+		}
+		.explore-controls {
+			padding-top: 0;
 		}
 		.explore-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -632,8 +663,15 @@
 			padding: 24px 16px 40px 16px;
 			--hd-offset: 56px;
 		}
+		/* A sticky header this tall would pin over half a phone screen; let it scroll away. */
+		.explore-header {
+			position: static;
+			margin-top: 0;
+			padding-top: 40px;
+			margin-bottom: 24px;
+		}
 		.explore-grid {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 16px !important;
 		}
 		.explore-card-live-preview {

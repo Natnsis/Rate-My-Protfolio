@@ -32,8 +32,11 @@ import (
 func (h *Handler) ListPortfolios(c *gin.Context) {
 	viewerID := currentUserID(c)
 
+	// No Limit here: a preload LIMIT applies to the whole batch, not per portfolio, which left
+	// every portfolio but one without versions (and hydratePortfolios drops those). hydrate picks
+	// the latest version itself.
 	query := h.DB.Preload("User").Preload("Versions", func(tx *gorm.DB) *gorm.DB {
-		return tx.Order("number DESC").Limit(1)
+		return tx.Order("number DESC")
 	}).Where("portfolios.demo = ?", false)
 
 	if strings.EqualFold(c.Query("mine"), "true") {
@@ -227,13 +230,18 @@ func (h *Handler) AddVersion(c *gin.Context) {
 		failErr(c, http.StatusBadRequest, err)
 		return
 	}
-	if strings.TrimSpace(req.ScreenshotURL) == "" {
-		req.ScreenshotURL = coverScreenshot(req.ProjectURL)
-		if req.ScreenshotURL == "" {
-			var last db.Version
-			h.DB.Where("portfolio_id = ?", p.ID).Order("number DESC").First(&last)
+	// A version posted without a URL is the same live project, redeployed: carry the previous
+	// version's URL forward so the new version still gets a cover and an AI score.
+	if strings.TrimSpace(req.ProjectURL) == "" {
+		var last db.Version
+		h.DB.Where("portfolio_id = ?", p.ID).Order("number DESC").First(&last)
+		req.ProjectURL = last.ProjectURL
+		if strings.TrimSpace(req.ScreenshotURL) == "" && req.ProjectURL == "" {
 			req.ScreenshotURL = last.ScreenshotURL
 		}
+	}
+	if strings.TrimSpace(req.ScreenshotURL) == "" {
+		req.ScreenshotURL = coverScreenshot(req.ProjectURL)
 	}
 
 	var maxNumber int

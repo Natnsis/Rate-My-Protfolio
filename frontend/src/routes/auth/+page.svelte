@@ -112,7 +112,11 @@
 					<span class="name">DEVFOLIO</span>
 				</span>
 			</a>
-			<div class="auth-tagline">Post your portfolio. Get honest feedback.</div>
+			<div class="auth-tagline">
+				{isSignup
+					? 'Post your portfolio. Get honest feedback.'
+					: 'Welcome back. Sign in to continue.'}
+			</div>
 
 			<div class="auth-toggle">
 				<button
@@ -131,33 +135,31 @@
 				>
 			</div>
 
-			<div style="font-size:13px; color:var(--df-muted); margin-bottom:18px;">
-				{isSignup ? 'Create your account' : 'Welcome back'} and sign in with your DevFolio credentials.
-			</div>
-
-			<div style="display:flex; flex-direction:column; gap:16px; margin-bottom:20px;">
+			<div class="auth-fields">
 				{#if isSignup}
-					<div class:active={usernameFocused || username.length > 0} class="auth-field">
-						<label for="username">Username</label>
-						<input
-							id="username"
-							bind:value={username}
-							onfocus={() => (usernameFocused = true)}
-							onblur={() => (usernameFocused = false)}
-							required
-							minlength="3"
-							placeholder={usernameFocused ? 'yourhandle' : 'Username'}
-						/>
-					</div>
-					<div class:active={nameFocused || name.length > 0} class="auth-field">
-						<label for="name">Name</label>
-						<input
-							id="name"
-							bind:value={name}
-							onfocus={() => (nameFocused = true)}
-							onblur={() => (nameFocused = false)}
-							placeholder={nameFocused ? 'Your name' : 'Name'}
-						/>
+					<div class="auth-row">
+						<div class:active={usernameFocused || username.length > 0} class="auth-field">
+							<label for="username">Username</label>
+							<input
+								id="username"
+								bind:value={username}
+								onfocus={() => (usernameFocused = true)}
+								onblur={() => (usernameFocused = false)}
+								required
+								minlength="3"
+								placeholder={usernameFocused ? 'yourhandle' : 'Username'}
+							/>
+						</div>
+						<div class:active={nameFocused || name.length > 0} class="auth-field">
+							<label for="name">Name</label>
+							<input
+								id="name"
+								bind:value={name}
+								onfocus={() => (nameFocused = true)}
+								onblur={() => (nameFocused = false)}
+								placeholder={nameFocused ? 'Your name' : 'Name'}
+							/>
+						</div>
 					</div>
 				{/if}
 				<div class:active={emailFocused || email.length > 0} class="auth-field">
@@ -210,18 +212,12 @@
 			</div>
 
 			{#if auth.error}
-				<div
-					style="background:color-mix(in oklch, var(--df-red) 12%, transparent); border:1px solid var(--df-red); color:var(--df-red); border-radius:10px; padding:10px 14px; font-size:13px; margin-bottom:18px;"
-				>
+				<div class="auth-error" role="alert">
 					{auth.error}
 				</div>
 			{/if}
 
-			<button
-				type="button"
-				onclick={() => (remember = !remember)}
-				style="font-family:inherit; display:flex; align-items:center; gap:10px; margin-bottom:24px; cursor:pointer; background:transparent; border:none; padding:0; text-align:left; color:var(--df-ink);"
-			>
+			<button type="button" onclick={() => (remember = !remember)} class="auth-remember">
 				<div
 					style="width:18px; height:18px; border-radius:5px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:{remember
 						? primary
@@ -244,9 +240,7 @@
 				>{submitting ? 'Please wait…' : isSignup ? 'Create Account' : 'Login'}</button
 			>
 
-			<div style="text-align:center; font-size:12px; color:var(--df-muted); line-height:1.5;">
-				By continuing you agree to the Terms &amp; Community Guidelines.
-			</div>
+			<div class="auth-terms">By continuing you agree to the Terms &amp; Community Guidelines.</div>
 		</form>
 
 		<div class="auth-visual">
@@ -293,14 +287,20 @@
 </div>
 
 <style>
+	/* The whole page is one screen: the card is centred and capped at the viewport height, and
+	   every vertical gap scales with the viewport (--gap) so short screens tighten instead of
+	   scrolling. Only on a very short screen does the form panel itself scroll. */
 	.auth-stage {
+		--gap: clamp(8px, 1.9vh, 18px);
+		--pad: clamp(16px, 3vh, 32px);
 		position: relative;
 		width: 100%;
-		min-height: 100vh;
+		height: 100vh;
+		height: 100svh;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 48px 24px;
+		padding: var(--pad) 24px;
 		box-sizing: border-box;
 		overflow: hidden;
 		color: var(--df-ink);
@@ -318,7 +318,9 @@
 	.auth-card {
 		position: relative;
 		width: 100%;
-		max-width: 1000px;
+		max-width: 960px;
+		/* one fixed height for both modes so toggling Sign Up / Login doesn't make the card jump */
+		height: min(100%, 540px);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		border-radius: 28px;
@@ -330,9 +332,14 @@
 			inset 0 1px 0 rgba(255, 255, 255, 0.04);
 	}
 	.auth-form {
-		padding: 48px 56px;
+		padding: calc(var(--pad) + 4px) clamp(24px, 4.5vw, 52px);
 		display: flex;
 		flex-direction: column;
+		justify-content: center;
+		gap: var(--gap);
+		min-height: 0;
+		overflow-y: auto;
+		scrollbar-width: none;
 	}
 
 	.auth-logo,
@@ -342,7 +349,6 @@
 		justify-content: center;
 		gap: 10px;
 		color: var(--df-ink);
-		margin-bottom: 8px;
 	}
 	.auth-logo svg {
 		filter: drop-shadow(0 0 6px rgba(60, 224, 255, 0.75));
@@ -368,21 +374,20 @@
 		text-align: center;
 		font-size: 14px;
 		color: var(--df-muted);
-		margin-bottom: 28px;
+		margin-top: calc(var(--gap) * -0.5);
 	}
 
 	.auth-toggle {
 		display: flex;
 		gap: 4px;
 		padding: 4px;
-		margin-bottom: 24px;
 		border-radius: 16px;
 		border: 1px solid rgba(255, 255, 255, 0.105);
 		background: rgba(255, 255, 255, 0.015);
 	}
 	.auth-toggle button {
 		flex: 1;
-		padding: 11px 0;
+		padding: clamp(8px, 1.3vh, 11px) 0;
 		border: 0;
 		border-radius: 12px;
 		font-family: inherit;
@@ -391,13 +396,24 @@
 		cursor: pointer;
 	}
 
+	.auth-fields {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(12px, 1.9vh, 16px);
+	}
+	.auth-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+	}
 	.auth-field {
 		position: relative;
 	}
 	.auth-field input {
 		width: 100%;
 		box-sizing: border-box;
-		padding: 14px;
+		height: clamp(44px, 6vh, 50px);
+		padding: 0 14px;
 		border-radius: 12px;
 		border: 1px solid var(--df-line);
 		font-size: 14px;
@@ -412,7 +428,8 @@
 	.auth-field label {
 		position: absolute;
 		z-index: 1;
-		top: 14px;
+		top: 50%;
+		transform: translateY(-50%);
 		left: 14px;
 		padding: 0 4px;
 		background: var(--df-surface);
@@ -425,7 +442,7 @@
 			color 150ms ease;
 	}
 	.auth-field.active label {
-		top: -7px;
+		top: 0;
 		left: 12px;
 		font-size: 11.5px;
 	}
@@ -469,10 +486,37 @@
 		stroke-width: 1.8;
 	}
 
+	.auth-error {
+		background: color-mix(in oklch, var(--df-red) 12%, transparent);
+		border: 1px solid var(--df-red);
+		color: var(--df-red);
+		border-radius: 10px;
+		padding: 9px 14px;
+		font-size: 13px;
+	}
+	.auth-remember {
+		font-family: inherit;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		align-self: flex-start;
+		cursor: pointer;
+		background: transparent;
+		border: none;
+		padding: 0;
+		color: var(--df-ink);
+	}
+	.auth-terms {
+		text-align: center;
+		font-size: 12px;
+		color: var(--df-muted);
+		line-height: 1.5;
+		margin-top: calc(var(--gap) * -0.4);
+	}
 	.auth-submit {
 		display: block;
-		height: 50px;
-		margin-bottom: 16px;
+		flex-shrink: 0;
+		height: clamp(44px, 6vh, 50px);
 		border: none;
 		border-radius: 14px;
 		color: #fff;
@@ -493,8 +537,8 @@
 	/* ---- right panel: the landing's badge, type and browser mock ---- */
 	.auth-visual {
 		position: relative;
-		min-height: 620px;
-		padding: 48px 44px 0;
+		min-height: 0;
+		padding: calc(var(--pad) + 8px) 40px 0;
 		overflow: hidden;
 		border-left: 1px solid rgba(255, 255, 255, 0.06);
 		background:
@@ -561,8 +605,8 @@
 		white-space: nowrap;
 	}
 	.auth-headline {
-		margin-top: 26px;
-		font-size: 30px;
+		margin-top: clamp(14px, 2.6vh, 26px);
+		font-size: clamp(22px, 3.4vh, 30px);
 		font-weight: 900;
 		line-height: 1.04;
 		letter-spacing: -0.01em;
@@ -581,7 +625,7 @@
 		left: 44px;
 		right: -60px;
 		bottom: 0;
-		height: 290px;
+		height: 46%;
 		border-radius: 20px 20px 0 0;
 		overflow: hidden;
 		box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.55);
@@ -636,14 +680,22 @@
 
 	@media (max-width: 820px) {
 		.auth-card {
-			grid-template-columns: 1fr;
-			max-width: 480px;
+			grid-template-columns: minmax(0, 1fr);
+			max-width: 440px;
 		}
 		.auth-visual {
 			display: none;
 		}
+	}
+	@media (max-width: 480px) {
+		.auth-stage {
+			padding: var(--pad) 14px;
+		}
+		.auth-card {
+			border-radius: 22px;
+		}
 		.auth-form {
-			padding: 40px 28px;
+			padding: calc(var(--pad) + 2px) 20px;
 		}
 	}
 </style>
