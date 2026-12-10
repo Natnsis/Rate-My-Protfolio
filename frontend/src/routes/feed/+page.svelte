@@ -127,7 +127,7 @@
 						>
 						{#if hero.demo}
 							<div
-								style="position:absolute; top:16px; right:16px; background:rgba(8,12,20,0.82); border:1px solid var(--df-line); color:var(--df-muted); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; padding:6px 12px; border-radius:999px;"
+								style="position:absolute; top:16px; right:16px; background:var(--df-chip); border:1px solid var(--df-line); color:var(--df-muted); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; padding:6px 12px; border-radius:999px;"
 								>sample data</div
 							>
 						{/if}
@@ -277,12 +277,12 @@
 								style="width:100%; height:170px; display:block;"
 							/>
 							<div
-								style="position:absolute; top:12px; right:12px; background:rgba(8,12,20,0.82); font-family:var(--font-mono); font-size:11px; font-weight:500; padding:5px 11px; border-radius:999px;"
+								style="position:absolute; top:12px; right:12px; background:var(--df-chip); font-family:var(--font-mono); font-size:11px; font-weight:500; padding:5px 11px; border-radius:999px;"
 								>{post.latestVersion.label}</div
 							>
 							{#if post.demo}
 								<div
-									style="position:absolute; top:12px; left:12px; background:rgba(8,12,20,0.82); border:1px solid var(--df-line); color:var(--df-muted); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; padding:5px 11px; border-radius:999px;"
+									style="position:absolute; top:12px; left:12px; background:var(--df-chip); border:1px solid var(--df-line); color:var(--df-muted); font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; padding:5px 11px; border-radius:999px;"
 									>sample data</div
 								>
 							{/if}

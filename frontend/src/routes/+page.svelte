@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
 	const features = [
 		{
@@ -532,6 +533,7 @@
 				>
 					<span></span><span></span><span></span>
 				</button>
+				<ThemeToggle class="lp-theme" />
 			</div>
 
 			<div class="stack">
@@ -2057,6 +2059,170 @@
 		.row {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 6px;
+		}
+	}
+
+	/* ---------- theme switch: right of the nav bar; inside it, left of the burger, once the burger shows ---------- */
+	.nav :global(.lp-theme) {
+		position: absolute;
+		left: 688px;
+		top: 18px;
+	}
+	@media (max-width: 1080px) {
+		.nav :global(.lp-theme) {
+			left: auto;
+			right: 64px;
+		}
+	}
+	@media (max-width: 700px) {
+		.nav :global(.lp-theme) {
+			position: absolute;
+			right: 60px;
+			top: 15px;
+		}
+	}
+
+	/* ---------- light theme: same composition on a pale sky; the glow buttons stay dark ---------- */
+	:global(:root[data-theme='light']) .lp,
+	:global(:root[data-theme='light']) .stage {
+		background: #f4f7fb;
+		color: #0f1722;
+	}
+	:global(:root[data-theme='light']) .bg {
+		background:
+			linear-gradient(
+				180deg,
+				rgba(25, 127, 255, 0) 30%,
+				rgba(25, 127, 255, 0.07) 58%,
+				rgba(25, 127, 255, 0.04) 100%
+			),
+			#f4f7fb;
+	}
+	:global(:root[data-theme='light']) .stars {
+		display: none;
+	}
+	:global(:root[data-theme='light']) .nav {
+		background: rgba(255, 255, 255, 0.72);
+		border-color: rgba(15, 23, 34, 0.09);
+		box-shadow: 0 10px 28px -14px rgba(15, 23, 34, 0.25);
+	}
+	:global(:root[data-theme='light']) .mark {
+		filter: drop-shadow(0 0 4px rgba(10, 141, 176, 0.35));
+	}
+	:global(:root[data-theme='light']) .wm .kick,
+	:global(:root[data-theme='light']) .wm .name,
+	:global(:root[data-theme='light']) .brand {
+		color: #0f1722;
+	}
+	:global(:root[data-theme='light']) .links a,
+	:global(:root[data-theme='light']) .lp .links a:hover {
+		color: #1d2735;
+	}
+	:global(:root[data-theme='light']) .badge {
+		border-color: rgba(15, 23, 34, 0.1);
+		background: linear-gradient(to top, rgba(10, 141, 176, 0.14) 0px, rgba(255, 255, 255, 0.7) 9px);
+		box-shadow: 0 6px 18px -10px rgba(15, 23, 34, 0.25);
+	}
+	:global(:root[data-theme='light']) .badge b {
+		color: #0f1722;
+	}
+	/* .lp a inherits the (now dark) page colour; the glow buttons keep their white label */
+	:global(:root[data-theme='light']) .lp .btn,
+	:global(:root[data-theme='light']) .lp .btn:hover,
+	:global(:root[data-theme='light']) .lp .cta2 {
+		color: #fff;
+	}
+	:global(:root[data-theme='light']) .h1 {
+		color: #0b1220;
+		text-shadow: 0 0 30px rgba(10, 141, 176, 0.12);
+	}
+	:global(:root[data-theme='light']) .sub,
+	:global(:root[data-theme='light']) .lede,
+	:global(:root[data-theme='light']) .rd,
+	:global(:root[data-theme='light']) .note,
+	:global(:root[data-theme='light']) .placeholder {
+		color: #536070;
+	}
+	:global(:root[data-theme='light']) .sub b {
+		color: #0f1722;
+	}
+	:global(:root[data-theme='light']) .card {
+		background: #e9eef5;
+		box-shadow:
+			0 22px 40px -14px rgba(15, 23, 34, 0.35),
+			0 3px 8px rgba(15, 23, 34, 0.12);
+	}
+	:global(:root[data-theme='light']) .card .edge {
+		box-shadow: inset 0 0 0 1px rgba(15, 23, 34, 0.08);
+	}
+	:global(:root[data-theme='light']) .browser {
+		box-shadow: 0 -14px 44px rgba(15, 23, 34, 0.18);
+	}
+	:global(:root[data-theme='light']) .browser::before {
+		background: rgba(255, 255, 255, 0.9);
+	}
+	:global(:root[data-theme='light']) .bar {
+		background: linear-gradient(180deg, #eef2f7, #e6ebf2);
+	}
+	:global(:root[data-theme='light']) .omni {
+		background: #ffffff;
+		box-shadow: inset 0 0 0 1px rgba(15, 23, 34, 0.08);
+	}
+	:global(:root[data-theme='light']) .omni span {
+		color: #536070;
+	}
+	:global(:root[data-theme='light']) .omni svg,
+	:global(:root[data-theme='light']) .tools svg {
+		stroke: #536070;
+	}
+	:global(:root[data-theme='light']) .tools svg path[fill] {
+		fill: #536070;
+	}
+	:global(:root[data-theme='light']) .sec,
+	:global(:root[data-theme='light']) .foot {
+		border-top-color: rgba(15, 23, 34, 0.08);
+	}
+	:global(:root[data-theme='light']) .rows,
+	:global(:root[data-theme='light']) .row,
+	:global(:root[data-theme='light']) .note {
+		border-color: rgba(15, 23, 34, 0.1);
+	}
+	:global(:root[data-theme='light']) .placeholder {
+		border-color: rgba(15, 23, 34, 0.18);
+	}
+	:global(:root[data-theme='light']) .kicker,
+	:global(:root[data-theme='light']) .num {
+		color: #0a8db0;
+	}
+	:global(:root[data-theme='light']) .ai {
+		background: linear-gradient(180deg, rgba(25, 127, 255, 0.06), rgba(25, 127, 255, 0) 70%);
+	}
+	:global(:root[data-theme='light']) .foot {
+		color: #5c6776;
+	}
+	:global(:root[data-theme='light']) .lp .foot-links a:hover {
+		color: #0f1722;
+	}
+	@media (max-width: 1080px) {
+		:global(:root[data-theme='light']) .burger span {
+			background: #1d2735;
+		}
+		:global(:root[data-theme='light']) .navmenu {
+			border-color: rgba(15, 23, 34, 0.1);
+			background: rgba(255, 255, 255, 0.97);
+			box-shadow: 0 26px 60px -20px rgba(15, 23, 34, 0.35);
+		}
+		:global(:root[data-theme='light']) .links a {
+			color: #1d2735;
+		}
+	}
+	@media (hover: hover) and (max-width: 1080px) {
+		:global(:root[data-theme='light']) .burger:hover span {
+			background: #0f1722;
+		}
+		:global(:root[data-theme='light']) .links a:hover {
+			background: rgba(15, 23, 34, 0.05);
+			color: #0f1722;
 		}
 	}
 </style>

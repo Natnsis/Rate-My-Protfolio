@@ -359,8 +359,7 @@
 		overflow: hidden;
 		border: 1px solid var(--df-line);
 		box-shadow:
-			0 1px 2px rgb(0 0 0 / 30%),
-			0 8px 24px rgb(0 0 0 / 35%) !important;
+			var(--df-card-shadow) !important;
 		transition:
 			transform 180ms ease,
 			box-shadow 180ms ease,
@@ -375,7 +374,7 @@
 	.explore-skeleton-media,
 	.explore-skeleton-line,
 	.explore-skeleton-avatar {
-		background: linear-gradient(90deg, var(--df-ink-soft) 25%, #1c2532 45%, var(--df-ink-soft) 65%);
+		background: linear-gradient(90deg, var(--df-ink-soft) 25%, var(--df-shimmer) 45%, var(--df-ink-soft) 65%);
 		background-size: 280% 100%;
 		animation: explore-shimmer 1.15s ease-in-out infinite;
 	}
@@ -425,8 +424,7 @@
 		transform: translateY(-3px);
 		border-color: color-mix(in oklch, var(--df-accent) 30%, var(--df-line));
 		box-shadow:
-			0 14px 34px rgb(0 0 0 / 45%),
-			0 0 0 1px rgb(62 200 228 / 18%) !important;
+			var(--df-card-shadow-hover) !important;
 	}
 	.explore-card-media {
 		position: relative;
@@ -513,7 +511,7 @@
 		position: absolute;
 		top: 14px;
 		right: 14px;
-		background: rgba(8, 12, 20, 0.82);
+		background: var(--df-chip);
 		color: var(--df-ink);
 		font-size: 11.5px;
 		font-weight: 600;

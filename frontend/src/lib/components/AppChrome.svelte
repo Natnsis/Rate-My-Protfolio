@@ -10,6 +10,7 @@
 	} from 'phosphor-svelte';
 
 	import { apiFetch, getToken } from '$lib/api';
+	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 	import type { Notification } from '$lib/types';
 	import { resolve } from '$app/paths';
 
@@ -76,7 +77,14 @@
 				<stop offset=".5" stop-color="#35d8ff" />
 				<stop offset="1" stop-color="#0a86d8" />
 			</linearGradient>
-			<linearGradient id="chrome-sw2" x1="40" y1="10" x2="10" y2="40" gradientUnits="userSpaceOnUse">
+			<linearGradient
+				id="chrome-sw2"
+				x1="40"
+				y1="10"
+				x2="10"
+				y2="40"
+				gradientUnits="userSpaceOnUse"
+			>
 				<stop stop-color="#a6f7ff" />
 				<stop offset="1" stop-color="#0f9ae0" stop-opacity=".25" />
 			</linearGradient>
@@ -99,7 +107,8 @@
 		<circle cx="24" cy="24" r="2.6" fill="#fff" />
 	</svg>
 	<span class="chrome-logo-text" style="display:flex; flex-direction:column; line-height:1;">
-		<span style="font-size:5px; font-weight:600; letter-spacing:0.12em; opacity:0.92; margin:0 0 3px 2px;"
+		<span
+			style="font-size:5px; font-weight:600; letter-spacing:0.12em; opacity:0.92; margin:0 0 3px 2px;"
 			>RATE MY PORTFOLIO</span
 		>
 		<span style="font-weight:900; font-size:18px; letter-spacing:-0.01em;">DEVFOLIO</span>
@@ -108,8 +117,9 @@
 
 <div
 	class="chrome-pill"
-	style="position:fixed; top:24px; right:28px; z-index:20; display:flex; align-items:center; gap:10px; background:rgba(10,14,22,0.55); border:1px solid rgba(255,255,255,0.105); -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%); box-shadow:inset 0 1px 0 rgba(255,255,255,0.03); border-radius:999px; padding:6px 6px 6px 14px;"
+	style="position:fixed; top:24px; right:28px; z-index:20; display:flex; align-items:center; gap:10px; background:var(--df-glass); border:1px solid var(--df-glass-line); -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%); box-shadow:var(--df-glass-shadow); border-radius:999px; padding:6px 6px 6px 14px;"
 >
+	<ThemeToggle />
 	<a
 		href={resolve('/notifications')}
 		style="position:relative; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;"
@@ -140,7 +150,7 @@
 
 <div
 	class="chrome-rail"
-	style="position:fixed; left:28px; top:50%; transform:translateY(-50%); z-index:20; display:flex; flex-direction:column; align-items:center; gap:6px; background:rgba(10,14,22,0.55); border:1px solid rgba(255,255,255,0.105); -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%); box-shadow:inset 0 1px 0 rgba(255,255,255,0.03); border-radius:16px; padding:10px 8px;"
+	style="position:fixed; left:28px; top:50%; transform:translateY(-50%); z-index:20; display:flex; flex-direction:column; align-items:center; gap:6px; background:var(--df-glass); border:1px solid var(--df-glass-line); -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%); box-shadow:var(--df-glass-shadow); border-radius:16px; padding:10px 8px;"
 >
 	{#each items as { key, href, label, Icon } (key)}
 		<a

@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { auth } from '$lib/auth.svelte';
 	import { goto } from '$app/navigation';
+	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
 	let authMode = $state<'signup' | 'signin'>('signup');
 	let remember = $state(true);
@@ -56,6 +57,7 @@
 	<div class="auth-stars" bind:this={stars}></div>
 
 	<div class="auth-card">
+		<ThemeToggle class="auth-theme" />
 		<form
 			onsubmit={(e) => {
 				e.preventDefault();
@@ -697,5 +699,68 @@
 		.auth-form {
 			padding: calc(var(--pad) + 2px) 20px;
 		}
+	}
+
+	.auth-card :global(.auth-theme) {
+		position: absolute;
+		top: 16px;
+		right: 16px;
+		z-index: 3;
+	}
+
+	/* ---------- light theme ---------- */
+	:global(:root[data-theme='light']) .auth-stars {
+		display: none;
+	}
+	:global(:root[data-theme='light']) .auth-card {
+		border-color: rgba(15, 23, 34, 0.08);
+		box-shadow: 0 30px 70px -24px rgba(15, 23, 34, 0.3);
+	}
+	:global(:root[data-theme='light']) .auth-logo svg {
+		filter: drop-shadow(0 0 4px rgba(10, 141, 176, 0.35));
+	}
+	:global(:root[data-theme='light']) .auth-toggle {
+		border-color: var(--df-line);
+		background: var(--df-ink-soft);
+	}
+	:global(:root[data-theme='light']) .auth-visual {
+		border-left-color: rgba(15, 23, 34, 0.07);
+		background:
+			linear-gradient(
+				180deg,
+				rgba(25, 127, 255, 0) 30%,
+				rgba(25, 127, 255, 0.08) 60%,
+				rgba(25, 127, 255, 0.05) 100%
+			),
+			#eef3f9;
+	}
+	:global(:root[data-theme='light']) .auth-badge {
+		border-color: rgba(15, 23, 34, 0.1);
+		background: linear-gradient(
+			to top,
+			rgba(10, 141, 176, 0.14) 0px,
+			rgba(255, 255, 255, 0.75) 9px
+		);
+	}
+	:global(:root[data-theme='light']) .auth-badge b {
+		color: #0f1722;
+	}
+	:global(:root[data-theme='light']) .auth-headline {
+		text-shadow: none;
+	}
+	:global(:root[data-theme='light']) .auth-sub {
+		color: #536070;
+	}
+	:global(:root[data-theme='light']) .auth-browser {
+		box-shadow: 0 -14px 40px rgba(15, 23, 34, 0.16);
+		background: rgba(255, 255, 255, 0.9);
+	}
+	:global(:root[data-theme='light']) .auth-browser .bar {
+		background: linear-gradient(180deg, #eef2f7, #e6ebf2);
+	}
+	:global(:root[data-theme='light']) .auth-browser .omni {
+		background: #fff;
+		box-shadow: inset 0 0 0 1px rgba(15, 23, 34, 0.08);
+		color: #536070;
 	}
 </style>

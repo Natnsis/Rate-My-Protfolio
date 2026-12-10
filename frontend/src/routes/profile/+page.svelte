@@ -508,7 +508,7 @@
 												style="width:100%; height:150px; display:block;"
 											/>
 											<div
-												style="position:absolute; top:12px; right:12px; background:rgba(8,12,20,0.82); font-family:var(--font-mono); font-size:11px; font-weight:500; padding:5px 11px; border-radius:999px;"
+												style="position:absolute; top:12px; right:12px; background:var(--df-chip); font-family:var(--font-mono); font-size:11px; font-weight:500; padding:5px 11px; border-radius:999px;"
 											>
 												{mp.latestVersion.label}
 											</div>
@@ -627,7 +627,7 @@
 		position: sticky;
 		top: calc(var(--hd-offset) - 6px);
 		z-index: 6;
-		background: rgb(5 7 12 / 86%);
+		background: var(--df-sticky);
 		-webkit-backdrop-filter: blur(14px);
 		backdrop-filter: blur(14px);
 		padding: 12px 0 18px;

@@ -52,8 +52,8 @@
 		class={klass}
 		style="border-radius:{corner}; display:flex; align-items:center; justify-content:center; background:
           radial-gradient(60% 50% at 50% 100%, rgb(25 127 255 / 10%), transparent 70%),
-          linear-gradient(155deg, #121b29, #0a0f17 60%, #0d1220);
-        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%); color: var(--df-muted); font-size: 13px; font-weight: 500; text-align:center; overflow:hidden; {style}"
+          var(--df-placeholder);
+        box-shadow: inset 0 0 0 1px var(--df-line); color: var(--df-muted); font-size: 13px; font-weight: 500; text-align:center; overflow:hidden; {style}"
 	>
 		<span style="padding:0 12px; text-align:center;">{failed ? 'Preview unavailable' : placeholder}</span>
 	</div>

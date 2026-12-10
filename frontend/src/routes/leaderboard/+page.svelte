@@ -256,7 +256,7 @@
 								/>
 								<a
 									href={`/post/${topDev.topPortfolioId}`}
-									style="position:absolute; bottom:12px; right:12px; display:flex; align-items:center; gap:8px; background:rgba(8,12,20,0.82); border-radius:999px; padding:7px 8px 7px 14px; font-size:12px; font-weight:600; color:var(--df-ink);"
+									style="position:absolute; bottom:12px; right:12px; display:flex; align-items:center; gap:8px; background:var(--df-chip); border-radius:999px; padding:7px 8px 7px 14px; font-size:12px; font-weight:600; color:var(--df-ink);"
 								>
 									View portfolio
 									<span
