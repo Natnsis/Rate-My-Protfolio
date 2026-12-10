@@ -2,8 +2,10 @@
 // JSON bodies, and normalizes error responses into ApiError.
 import { browser } from '$app/environment';
 
+// Production builds (including Cloudflare's Git builds, which have no .env) talk to the live API.
 const API_BASE =
-	(import.meta.env.VITE_API_BASE_URL as string | undefined) ?? 'http://localhost:8080/api';
+	(import.meta.env.VITE_API_BASE_URL as string | undefined) ??
+	(import.meta.env.PROD ? 'https://devfolio-api.nasi.work/api' : 'http://localhost:8080/api');
 const TOKEN_KEY = 'devfolio_token';
 
 export function getToken(): string | null {

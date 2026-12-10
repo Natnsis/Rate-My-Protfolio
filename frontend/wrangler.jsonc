@@ -1,0 +1,15 @@
+// Cloudflare Worker serving the SvelteKit build (adapter-cloudflare).
+// Deploy: npm run deploy. Cloudflare's Git integration runs the same build.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "devfolio-web",
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_als"],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"routes": [{ "pattern": "devfolio.nasi.work", "custom_domain": true }],
+	"observability": { "enabled": true }
+}
