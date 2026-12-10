@@ -55,14 +55,14 @@ func TestLoadDefaults(t *testing.T) {
 
 func TestLoadCustom(t *testing.T) {
 	withEnv(t, map[string]string{
-		"PORT":              "9000",
-		"DATABASE_URL":      "postgres://user:pass@example/foliohub",
-		"JWT_SECRET":        "a-very-long-real-secret",
-		"JWT_EXPIRY_HOURS":  "2",
-		"CORS_ORIGINS":      " https://devfolio.dev , https://www.devfolio.dev ",
-		"GROQ_API_KEY":      "gsk_test",
-		"AI_MODEL":          "qwen/qwen3.8-27b",
-		"APP_ENV":           "production",
+		"PORT":             "9000",
+		"DATABASE_URL":     "postgres://user:pass@example/foliohub",
+		"JWT_SECRET":       "a-very-long-real-secret",
+		"JWT_EXPIRY_HOURS": "2",
+		"CORS_ORIGINS":     " https://devfolio.dev , https://www.devfolio.dev ",
+		"GROQ_API_KEY":     "gsk_test",
+		"AI_MODEL":         "qwen/qwen3.8-27b",
+		"APP_ENV":          "production",
 	}, nil, func() {
 		cfg := Load()
 		if cfg.Port != "9000" {

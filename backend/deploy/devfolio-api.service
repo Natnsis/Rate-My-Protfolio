@@ -1,0 +1,22 @@
+[Unit]
+Description=DevFolio API
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+User=devfolio-api
+Group=devfolio-api
+EnvironmentFile=/etc/devfolio-api.env
+# The binary reads .env from its working directory if one exists; run it
+# somewhere that never has one, so only EnvironmentFile applies.
+WorkingDirectory=/
+ExecStart=/opt/devfolio-api/server
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

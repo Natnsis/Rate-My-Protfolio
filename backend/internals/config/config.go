@@ -35,8 +35,8 @@ func Load() Config {
 		Port:         getEnv("PORT", "8080"),
 		DatabaseURL:  getEnv("DATABASE_URL", placeholderDBURL),
 		JWTSecret:    getEnv("JWT_SECRET", "devfolio-dev-secret-change-me"),
-		GroqKey:  os.Getenv("GROQ_API_KEY"),
-		AIModel:  getEnv("AI_MODEL", "openai/gpt-oss-120b"),
+		GroqKey:      os.Getenv("GROQ_API_KEY"),
+		AIModel:      getEnv("AI_MODEL", "openai/gpt-oss-120b"),
 		IsProduction: getEnv("APP_ENV", "development") == "production",
 	}
 
