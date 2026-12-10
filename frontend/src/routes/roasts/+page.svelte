@@ -182,7 +182,7 @@
 							onkeydown={(e) => e.key === 'Enter' && postRoast()}
 							placeholder={roastable.length > 0 ? 'Roast it: be honest, be kind' : 'No community portfolios to roast yet'}
 							disabled={roastable.length === 0}
-							style="flex:1; border:none; outline:none; background:transparent; font-size:14px; color:inherit;"
+							style="flex:1; min-width:0; border:none; outline:none; background:transparent; font-size:14px; color:inherit;"
 						/>
 						<button
 							type="button"

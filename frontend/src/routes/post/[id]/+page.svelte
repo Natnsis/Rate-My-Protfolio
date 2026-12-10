@@ -233,12 +233,12 @@
 					<div style="font-size:15px; font-weight:700; margin-bottom:14px;">Comments ({comments.length})</div>
 					<div style="display:flex; gap:10px; margin-bottom:20px;">
 						<Avatar name={auth.user?.name ?? ''} size={36} style="flex-shrink:0;" />
-						<div style="flex:1; display:flex; gap:8px;">
+						<div style="flex:1; min-width:0; display:flex; gap:8px;">
 							<input
 								bind:value={commentDraft}
 								onkeydown={(e) => e.key === 'Enter' && addComment()}
 								placeholder="Leave feedback for this version..."
-								style="flex:1; padding:11px 14px; border-radius:10px; border:1px solid var(--df-line); background:var(--df-surface); font-size:13.5px; outline:none; color:inherit;"
+								style="flex:1; min-width:0; padding:11px 14px; border-radius:10px; border:1px solid var(--df-line); background:var(--df-surface); font-size:13.5px; outline:none; color:inherit;"
 							/>
 							<button
 								type="button"

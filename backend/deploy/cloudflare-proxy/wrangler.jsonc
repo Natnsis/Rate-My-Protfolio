@@ -1,0 +1,10 @@
+// Deploy from this directory: npx wrangler deploy
+{
+	"name": "devfolio-api-proxy",
+	"main": "worker.js",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": false,
+	"routes": [{ "pattern": "devfolio-api.nasi.work", "custom_domain": true }],
+	"vars": { "ORIGIN": "https://5-189-163-219.sslip.io" },
+	"observability": { "enabled": true }
+}
