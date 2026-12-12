@@ -6,8 +6,10 @@
 		LightningIcon,
 		ChatCircleIcon,
 		UserIcon,
-		BellIcon
+		BellIcon,
+		SignOutIcon
 	} from 'phosphor-svelte';
+	import { auth } from '$lib/auth.svelte';
 
 	import { apiFetch, getToken } from '$lib/api';
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
@@ -31,6 +33,25 @@
 	} = $props();
 
 	let unread = $state(0);
+
+	// Avatar menu (profile + log out): closes on outside click and Escape.
+	let menuOpen = $state(false);
+	let menuEl = $state<HTMLDivElement>();
+	$effect(() => {
+		if (!menuOpen) return;
+		const onDown = (e: PointerEvent) => {
+			if (menuEl && !menuEl.contains(e.target as Node)) menuOpen = false;
+		};
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') menuOpen = false;
+		};
+		document.addEventListener('pointerdown', onDown);
+		document.addEventListener('keydown', onKey);
+		return () => {
+			document.removeEventListener('pointerdown', onDown);
+			document.removeEventListener('keydown', onKey);
+		};
+	});
 
 	$effect(() => {
 		if (!getToken()) return;
@@ -139,13 +160,43 @@
 	>
 		+<span class="chrome-new-post-label">New Post</span>
 	</a>
-	<a href={resolve('/profile')}>
-		<div
-			style="width:34px; height:34px; border-radius:50%; background:var(--df-primary); color:white; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; letter-spacing:0.01em;"
+	<div class="chrome-menu-wrap" bind:this={menuEl}>
+		<button
+			type="button"
+			class="chrome-avatar"
+			aria-label="Account menu"
+			aria-haspopup="menu"
+			aria-expanded={menuOpen}
+			onclick={() => (menuOpen = !menuOpen)}
+			style="width:34px; height:34px; border-radius:50%; background:var(--df-primary); color:white; display:flex; align-items:center; justify-content:center; font-family:inherit; font-size:12.5px; font-weight:600; letter-spacing:0.01em; border:none; padding:0; cursor:pointer;"
 		>
 			{initials}
-		</div>
-	</a>
+		</button>
+		{#if menuOpen}
+			<div class="chrome-menu" role="menu">
+				{#if auth.user}
+					<div class="chrome-menu-who">
+						<b>{auth.user.name || auth.user.username}</b>
+						<span>@{auth.user.username}</span>
+					</div>
+				{/if}
+				<a href={resolve('/profile')} role="menuitem" onclick={() => (menuOpen = false)}>
+					<UserIcon size={16} weight="regular" /> Profile
+				</a>
+				<button
+					type="button"
+					role="menuitem"
+					class="chrome-logout"
+					onclick={() => {
+						menuOpen = false;
+						auth.logout();
+					}}
+				>
+					<SignOutIcon size={16} weight="regular" /> Log out
+				</button>
+			</div>
+		{/if}
+	</div>
 </div>
 
 <div
@@ -178,6 +229,62 @@
 </div>
 
 <style>
+	.chrome-menu-wrap {
+		position: relative;
+	}
+	.chrome-menu {
+		position: absolute;
+		top: calc(100% + 12px);
+		right: 0;
+		z-index: 30;
+		min-width: 200px;
+		padding: 6px;
+		border-radius: 14px;
+		background: var(--df-surface);
+		border: 1px solid var(--df-line);
+		box-shadow: 0 18px 40px -12px rgb(0 0 0 / 45%);
+	}
+	:global(:root[data-theme='light']) .chrome-menu {
+		box-shadow: 0 18px 40px -14px rgb(15 23 34 / 28%);
+	}
+	.chrome-menu-who {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 8px 10px 10px;
+		margin-bottom: 4px;
+		border-bottom: 1px solid var(--df-line);
+		font-size: 13px;
+	}
+	.chrome-menu-who span {
+		color: var(--df-muted);
+		font-size: 12px;
+	}
+	.chrome-menu a,
+	.chrome-menu button {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		padding: 9px 10px;
+		border: none;
+		border-radius: 9px;
+		background: transparent;
+		color: var(--df-ink);
+		font-family: inherit;
+		font-size: 13.5px;
+		text-align: left;
+		cursor: pointer;
+	}
+	.chrome-menu a:hover,
+	.chrome-menu button:hover {
+		background: var(--df-ink-soft);
+		color: var(--df-ink);
+	}
+	.chrome-menu .chrome-logout,
+	.chrome-menu .chrome-logout:hover {
+		color: var(--df-red);
+	}
 	@media (max-width: 640px) {
 		/* Phone: logo + actions become a top bar, navigation sits alone at the bottom. */
 		.chrome-logo {
